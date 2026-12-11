@@ -510,7 +510,7 @@ img{display:block;max-width:100%}
 .creds div{background:var(--panel);padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .creds b{font-size:19px;letter-spacing:-.02em;line-height:1.2}.creds span{color:var(--dim);font-size:15px}
 @media(max-width:900px){.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.team{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .mem{position:relative;aspect-ratio:3/4;background:var(--navy);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
 .mem .mono{position:absolute;z-index:-1;top:10px;left:16px;font-size:clamp(80px,8.6vw,124px);font-weight:800;letter-spacing:-.07em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(127,166,244,.45);transition:transform .5s,-webkit-text-stroke-color .4s}
 .mem:hover .mono{transform:translateY(-6px);-webkit-text-stroke-color:rgba(127,166,244,.9)}
@@ -519,7 +519,7 @@ img{display:block;max-width:100%}
 .mem.f{background:var(--brand)}
 .mem img.pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s}.mem:has(img.pic)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 55%,rgba(11,29,58,.92))}.mem:hover img.pic{transform:scale(1.04)}.mem.f .mono{-webkit-text-stroke-color:rgba(255,255,255,.4)}
 .mem b{font-size:20px;letter-spacing:-.03em;line-height:1.1}.mem span{font-size:14px;color:#c3cde0;margin-top:4px}
-@media(max-width:1000px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1201px){.mem{padding:16px}.mem b{font-size:18px}.mem span{font-size:13px}}@media(max-width:1200px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.mem{aspect-ratio:3/4.4;padding:14px}.mem b{font-size:17px}.mem span{font-size:12.5px;line-height:1.35}.mem img.pic{object-position:50% 0%}.mem:has(img.pic)::before{background:linear-gradient(transparent 62%,rgba(11,29,58,.94))}}
 
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px}
@@ -707,7 +707,7 @@ footer .end{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
 
 <!-- ============ PRODUCTS ============ -->
 <main data-page="products" data-title="Products | Kuroshio AI" hidden>
-  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-arab.webp" alt=""></div><span class="ghost">Products</span><div class="shell"><div><span class="eyebrow">Products and services</span><h1 data-split>What we build.</h1></div><p class="lede" data-in>Two solutions of our own, and customised hardware and software for teams whose work does not fit anything off the shelf. Pick one to see how it works, who uses it, and the film.</p></div></section>
+  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-arab.webp" alt=""></div><span class="ghost">Products</span><div class="shell"><div><span class="eyebrow">Products and services</span><h1 data-split>What we build.</h1></div><p class="lede" data-in>Two solutions of our own, and customised hardware and software for teams whose work does not fit anything off the shelf. Pick one to see how it works and who uses it.</p></div></section>
   <section class="band" id="prod-gal"><div class="shell gal">
     <a class="tile" href="#ksense" data-r><div class="tile-img lt"><img src="/media/ksense-unit-devices.webp" alt="KSense device with its dashboard on a laptop and phone"></div><div class="tile-tx"><div><h3>KSense</h3><p>Energy and machine health, on the Kuroshio Platform</p></div><span class="used"><img class="tkm" src="/media/tkm.webp" alt="">Customer: TKM College of Engineering</span><span class="tile-go">View product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
     <a class="tile" href="#ktrack" data-r><div class="tile-img lt"><img src="/media/ktrack-devices.webp" alt="KTrack on a laptop and a phone"></div><div class="tile-tx"><div><h3>KTrack</h3><p>Inspections and certificates anyone can verify</p></div><span class="used"><img src="/media/kee-safety.png" alt="">Customer: Kee Safety</span><span class="tile-go">View product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
