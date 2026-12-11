@@ -1,28 +1,1076 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/kuroshio/favicon-square.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fafafa" />
-    <meta name="color-scheme" content="light" />
-    <meta
-      name="description"
-      content="Kuroshio AI helps UAE and GCC factories and buildings monitor energy, predict equipment failures, digitise maintenance, and track carbon emissions."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kuroshio AI" />
-    <meta property="og:title" content="Kuroshio AI | Industrial Intelligence for Factories and Buildings" />
-    <meta
-      property="og:description"
-      content="Monitor energy, predict failures, and digitise maintenance with non-invasive industrial intelligence that installs in hours."
-    />
-    <meta property="og:image" content="/homepage.webp" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>Kuroshio AI | Industrial Intelligence for Factories and Buildings</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" class="v-b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuroshio AI | Hardware and software solutions for industry</title>
+<meta name="description" content="Kuroshio AI designs the hardware, builds the software and stays on to run it. KSense and KTrack for factories, buildings and inspection teams across the UAE and GCC, plus custom builds.">
+<meta name="theme-color" content="#0b1d3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuroshio AI">
+<meta property="og:title" content="Kuroshio AI | Solutions built around your operation">
+<meta property="og:description" content="We design the hardware, build the software and stay on to run it. KSense, KTrack and custom builds for industry in the UAE and GCC.">
+<meta property="og:image" content="https://www.kuroshioai.com/media/dxb-sea.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Old site links (/ksense, /#/ktrack, /#/industries/buildings) -> new hash routes (#ksense).
+(function(){var p=location.pathname.replace(/^\/+|\/+$/g,''),h=location.hash.replace(/^#\/?/,'').split('/')[0];
+var r=h||p.split('/')[0];if(p||location.hash.indexOf('#/')===0){history.replaceState(null,'','/'+(r?'#'+r:''));}})();
+</script>
+<link rel="icon" type="image/png" href="/media/favicon-square.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: the existing Kuroshio site, made more cinematic: plain engineering language, square panels, calm.
+IDEA: the Kuroshio current. Data runs under everything, the way the current runs past Japan.
+PICTURE: NASA current photo with a live streamline layer in the hero; the product films and the existing product loops.
+COLOUR and TYPE: existing stone #dfdedb, panel #ebeae7, ink #26251e, Kuroshio blue #094cb2, navy #0b1d3a, dark panel #26251f. Geist throughout.
+LAYOUT: hash-routed pages, each opening on a navy band, then stone sections with square panels; pinned scroll scenes on home.
+*/
+:root{color-scheme:light;--canvas:#dfdedb;--sunk:#d3d2ce;--deep:#c8c7c2;--panel:#ebeae7;--brand:#094cb2;--brand-deep:#133976;--brand-soft:#d6dff0;--navy:#0b1d3a;--dark:#26251f;--ink:#26251e;--dim:#4f4d46;--faint:#6b695f;--line:rgba(38,37,30,.16);--ok:#1a6b47;--fault:#a5241c;--sky:#7fa6f4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.6 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Geist,sans-serif;line-height:1;letter-spacing:-.045em;text-wrap:balance;margin:0;font-weight:600}
+h1{font-size:clamp(44px,6.6vw,92px);font-weight:700}
+h2{font-size:clamp(34px,4.6vw,62px)}
+h3{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.shell{max-width:1320px;margin:0 auto;padding:0 max(4.5vw,18px)}
+.band{padding:clamp(72px,9vw,132px) 0}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--dim);max-width:52ch}
+.navy{background:var(--navy);color:#fff}
+.navy .lede{color:#c3cde0}
+.eyebrow{font-size:15px;font-weight:600;color:var(--brand);margin-bottom:18px;display:block}
+.navy .eyebrow,.dark .eyebrow,.hs .eyebrow{color:var(--sky)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:3px;font:600 16px Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--brand);color:#fff}.btn.p:hover{background:var(--brand-deep)}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:var(--brand-soft)}
+.btn.l{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn svg{width:18px;height:18px;transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+.arrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;color:var(--brand)}
+.arrow:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s,box-shadow .3s}
+.hdr.s{background:rgba(11,29,58,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hdr .shell{display:flex;align-items:center;gap:24px;height:72px}
+.logo img{height:19px;width:auto}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav>a,.ddb{color:#d5dcea;text-decoration:none;font:500 15px Geist,sans-serif;padding:10px 14px;border-radius:3px;background:none;border:0;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}
+.nav>a:hover,.ddb:hover,.nav>a[aria-current=page]{color:#fff;background:rgba(255,255,255,.08)}
+.dd{position:relative}
+.ddb svg{transition:transform .25s}.dd.o .ddb svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 8px);left:0;width:380px;padding:8px;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.22s}
+.dd.o .ddm{opacity:1;visibility:visible;transform:none}
+@media(hover:hover) and (min-width:961px){.dd:hover .ddm{opacity:1;visibility:visible;transform:none}}
+.ddi{display:flex;gap:14px;align-items:center;padding:12px;border-radius:3px;text-decoration:none}
+.ddi:hover{background:var(--panel)}
+.ddi b{display:block;font-weight:600}.ddi small{display:block;color:var(--dim);font-size:14px;line-height:1.4}
+.ddic{flex:none;width:44px;height:44px;border-radius:3px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:var(--brand)}
+.ddic.kt{background:var(--dark)}
+.ddsub{display:block;padding:12px;margin-top:4px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--brand);text-decoration:none}
+.hdr .btn{min-height:42px;padding:0 18px;font-size:15px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:3px;background:rgba(255,255,255,.1);border:0;color:#fff;cursor:pointer}
+@media(max-width:960px){.nav{display:none;position:absolute;top:72px;left:10px;right:10px;flex-direction:column;align-items:stretch;background:var(--navy);padding:10px;border-radius:4px}.nav.o{display:flex}.burger{display:grid;place-items:center}.hdr .btn{display:none}.ddm{position:static;width:auto;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;margin:4px 0}.dd.o .ddm{display:block}.ddb{width:100%;justify-content:space-between}}
+
+/* page curtain */
+#cur{position:fixed;inset:0;z-index:80;background:var(--brand);transform:scaleY(0);pointer-events:none;display:grid;place-items:center}
+#cur img{height:22px;opacity:0}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:70;background:var(--sky);transform:scaleX(0);transform-origin:0 50%}
+
+/* hero (home) */
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .photo{position:absolute;inset:-6% 0;z-index:-3;background:url(/media/kuroshio-current.webp) 30% 40%/cover;opacity:.9}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(11,29,58,.35),rgba(11,29,58,.7) 70%,var(--navy))}
+#flow{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero .shell{width:100%;padding-top:120px;padding-bottom:48px}
+.hero h1{max-width:15ch}
+.hero .lede{margin-top:28px}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:56px}
+.offer a{display:flex;flex-direction:column;gap:8px;padding:22px;background:rgba(11,29,58,.45);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);text-decoration:none;transition:background .25s,color .25s}
+.offer a:hover{background:#fff;color:var(--ink)}
+.offer b{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.offer b svg{width:20px;height:20px;transition:transform .2s}.offer a:hover b svg{transform:translateX(4px)}
+.used{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:12px;font-size:15px;font-weight:600}
+.used img{width:40px;height:40px;object-fit:contain}
+.used img.tkm{border-radius:50%;background:#fff}
+@media(max-width:860px){.offer{grid-template-columns:1fr}}
+
+/* page hero (other pages) */
+.ph{padding:150px 0 clamp(64px,8vw,110px);position:relative;overflow:hidden}
+.ph .shell{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.ph .ghost{position:absolute;right:-2vw;bottom:-4vw;font-weight:800;font-size:26vw;line-height:.8;letter-spacing:-.07em;color:rgba(255,255,255,.04);pointer-events:none;white-space:nowrap}
+@media(max-width:860px){.ph .shell{grid-template-columns:1fr}}
+
+.win{background:var(--dark);border-radius:6px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);align-self:center}
+.winbar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#1c1b16;font-size:13px;color:#a9a79e}
+.winbar i{width:10px;height:10px;border-radius:50%;background:#4c4a42}.winbar i:first-child{background:#e86a5a}.winbar i:nth-child(2){background:#e8b85a}.winbar i:nth-child(3){background:#6ac27a}
+.winbar span{margin-left:8px}
+.ph .shell:has(.win){grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center}
+.ph .shell:has(.win) h1{font-size:clamp(40px,4.8vw,70px)}
+@media(max-width:860px){.ph .shell:has(.win){grid-template-columns:1fr}}
+/* statement words */
+.say{font-size:clamp(30px,4.2vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1.12;max-width:22ch}
+.say .w{opacity:.15;transition:none}
+
+/* horizontal products */
+.hs{background:var(--navy);color:#fff;overflow:hidden}
+.hs-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-top:clamp(64px,8vw,110px)}
+.hs-prog{display:flex;gap:6px}.hs-prog i{width:40px;height:3px;background:rgba(255,255,255,.2)}.hs-prog i.on{background:var(--sky)}
+.track{display:flex;gap:2vw;padding:48px max(4.5vw,18px) clamp(64px,8vw,110px);width:max-content}
+.panel{width:min(1100px,86vw);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#13294d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.panel .tx{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:18px}
+.panel .tx p{color:#c3cde0}
+.panel ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-weight:600}
+.panel li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--sky);margin-right:12px;vertical-align:middle}
+.panel .tx .btn{margin-top:auto;width:fit-content}
+.panel .lp{background:var(--dark);display:flex;align-items:center}
+@media(max-width:900px){.track{flex-direction:column;width:auto;gap:12px;padding-inline:max(4.5vw,18px)}.panel{width:auto;grid-template-columns:1fr}}
+
+/* loops */
+.loop{position:relative;width:100%;overflow:hidden;background:var(--dark)}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:6px 18px 16px;background:var(--dark)}
+.steps5 button{background:none;border:0;padding:8px 0;text-align:left;cursor:pointer;color:rgba(255,255,255,.45);font:600 14px Geist,sans-serif;display:grid;gap:8px}
+.steps5 button::before{content:"";height:3px;background:rgba(255,255,255,.15);background-image:linear-gradient(var(--sky),var(--sky));background-size:0 100%;background-repeat:no-repeat;transition:background-size .3s}
+.steps5 button[aria-current]{color:#fff}.steps5 button[aria-current]::before{background-size:100% 100%}
+.steps5 button:hover{color:rgba(255,255,255,.85)}
+
+/* product pair (existing site element) */
+.pair{display:grid;gap:8px}
+.pp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--sunk)}
+.pp .tx{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px}
+.pp h3{font-size:clamp(34px,3.6vw,52px);letter-spacing:-.05em;font-weight:700}
+.pp ul{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-weight:600}
+.pp .btn{margin-top:auto;width:fit-content}
+.pp .lp{background:var(--dark);display:flex;flex-direction:column;justify-content:center}
+@media(max-width:900px){.pp{grid-template-columns:1fr}}
+
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;background:var(--panel);text-decoration:none;color:var(--ink);transition:background .3s}
+.tile:hover{background:#fff}
+.tile-img{background:var(--dark);overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center}
+.tile-img .loop{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .tile-img .loop{transform:scale(1.06)}
+.tile-tx{padding:26px;display:flex;flex-direction:column;gap:16px;flex:1}
+.tile h3{font-size:clamp(28px,2.6vw,38px);font-weight:700;letter-spacing:-.05em}
+.tile p{color:var(--dim);margin-top:6px}
+.tile-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--brand)}
+.tile-go svg{width:18px;height:18px;transition:transform .25s}.tile:hover .tile-go svg{transform:translateX(5px)}
+@media(max-width:1000px){.gal{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.tile-img{aspect-ratio:auto}}
+@media(max-width:640px){.tile{display:flex}.tile-img{aspect-ratio:4/3}}
+.cust{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;background:var(--panel);padding:clamp(24px,3vw,44px)}
+.cust img{width:clamp(80px,9vw,120px);height:auto;object-fit:contain}
+.cust img.tkm{border-radius:50%;background:#fff}
+.cust h3{font-size:clamp(26px,2.6vw,36px)}
+.cust p{color:var(--dim);margin-top:8px;max-width:60ch}
+@media(max-width:760px){.cust{grid-template-columns:1fr}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.how div{background:var(--panel);padding:28px;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.how b{font-size:56px;font-weight:700;letter-spacing:-.06em;line-height:1;color:var(--brand);margin-bottom:auto}
+.how h3{font-size:22px}.how p{color:var(--dim)}
+@media(max-width:800px){.how{grid-template-columns:1fr}}
+.hw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hw-img{position:relative;display:grid;place-items:center;isolation:isolate;padding:4% 0 10%}
+.hw-img::after{content:"";position:absolute;left:18%;right:18%;bottom:6%;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,29,58,.28),transparent);z-index:-1;animation:shad 5s ease-in-out infinite}
+.hw-img img{width:92%;height:auto;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(11,29,58,.18));-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
+@keyframes float{50%{transform:translateY(-14px)}}@keyframes shad{50%{transform:scaleX(.85);opacity:.6}}
+.spec{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spec li{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--shadow);display:grid;gap:4px}
+.spec b{font-size:34px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--brand)}
+.spec span{font-size:15px;color:var(--dim)}
+@media(max-width:860px){.hw{grid-template-columns:1fr}.spec{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.tile-img{position:relative}
+.tile-dev{position:absolute;right:12px;bottom:12px;width:34%;aspect-ratio:1;border-radius:18px;background:#fff;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile-dev img{width:88%;mix-blend-mode:multiply}
+.tile:hover .tile-dev{transform:translateY(-6px) rotate(-3deg)}
+@media(prefers-reduced-motion:reduce){.hw-img img,.hw-img::after{animation:none}}
+.devhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:24px}
+@media(max-width:860px){.devhead{grid-template-columns:1fr}}
+.devs{perspective:1600px}
+.devs img{width:100%;height:auto;transform-origin:50% 100%}
+.ddth{flex:none;width:76px;height:56px;background:#f1f0ec;display:grid;place-items:center;overflow:hidden}
+.ddth img{width:88%;height:auto}
+.ddth.dk{background:var(--dark)}
+.ddi:hover .ddth img{transform:scale(1.08)}.ddth img{transition:transform .3s}
+.ddm{width:420px}
+.tile-img.lt{background:#f1f0ec;align-items:center;justify-content:center}
+.tile-img.lt img{width:94%;height:auto;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .tile-img.lt img{transform:scale(1.05)}
+.duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.show{display:flex;flex-direction:column;background:var(--panel);text-decoration:none;color:var(--ink);transition:background .3s}
+.show:hover{background:#fff}
+.show-img{background:#f1f0ec;padding:24px 20px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}
+.show-img img{width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.show:hover .show-img img{transform:scale(1.04) translateY(-6px)}
+.show-tx{padding:26px;display:grid;gap:18px;flex:1;grid-template-rows:1fr auto auto}
+.show h3{font-size:clamp(28px,2.6vw,38px);font-weight:700;letter-spacing:-.05em}
+.show p{color:var(--dim);margin-top:6px}
+@media(max-width:860px){.duo2{grid-template-columns:1fr}}
+.ilist{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;max-width:900px}
+.ilist span{border:1px solid rgba(255,255,255,.22);color:#dfe6f3;font-size:14px;padding:7px 12px}
+.ihead{margin-bottom:32px;max-width:760px}.ihead h2{margin-top:10px}
+.igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.icard{background:var(--panel);display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.icard.wide{grid-column:span 2}
+.icard .im{height:280px;overflow:hidden;background:var(--sunk)}
+.icard .im img{width:100%;height:118%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.icard:hover .im img{transform:scale(1.05)}
+.icard .tx{padding:24px;display:grid;gap:14px;align-content:start;flex:1}
+.icard h3{font-size:clamp(22px,1.9vw,28px);font-weight:700;letter-spacing:-.04em}
+.icard p{color:var(--dim);font-size:15px;line-height:1.55}
+.icard.cta{background:#0b1d3a;color:#fff;justify-content:flex-end;min-height:280px}
+.icard.cta .tx{align-content:end}.icard.cta h3{color:#fff}.icard.cta .tile-go{color:#fff}
+.isub{margin-top:8px;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.isub .cell{min-height:200px}
+@media(max-width:900px){.igrid{grid-template-columns:1fr 1fr}.isub{grid-template-columns:1fr 1fr!important}}
+@media(max-width:620px){.igrid,.isub{grid-template-columns:1fr!important}.icard.wide{grid-column:auto}}
+/* deck */
+.hero .deck{position:absolute;right:var(--edge,4.5vw);top:150px;width:min(31vw,460px);aspect-ratio:4/3;z-index:1}
+.deck .dc{position:absolute;inset:0;margin:0;overflow:hidden;background:#0b1d3a;box-shadow:0 40px 70px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.18);will-change:transform}
+.deck .dc.lt{background:#f3f5f8}
+.deck .dc:nth-child(1){z-index:4}.deck .dc:nth-child(2){z-index:3;transform:translate(-22px,-22px) scale(.95);opacity:.82}.deck .dc:nth-child(3){z-index:2;transform:translate(-44px,-44px) scale(.9);opacity:.64}.deck .dc:nth-child(4){z-index:1;transform:translate(-66px,-66px) scale(.85);opacity:.46}
+.deck .dc img{width:100%;height:100%;object-fit:cover;display:block}
+.deck .dc.lt img{object-fit:contain;padding:6% 6% 16%}
+.deck figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(11,29,58,.92) 45%);color:#fff;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.deck figcaption small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+@media(min-width:1101px){.hero h1{font-size:clamp(52px,5.3vw,84px);max-width:12ch}.hero .lede{max-width:44ch}}
+@media(max-width:1100px){.hero .deck{display:none}}
+/* why */
+.why-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.8fr);gap:40px;align-items:start}
+.why-h{position:sticky;top:110px}.why-h .lede{margin-top:20px}
+.why-l{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.why-l li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;padding:18px 20px;background:var(--panel);transition:background .25s,color .25s}
+.why-l li:hover{background:var(--navy);color:#fff}.why-l li:hover p{color:#c3cde0}
+.wn{width:48px;height:48px;display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:700;font-size:15px;font-feature-settings:"tnum"}
+.why-l h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.why-l p{font-size:15px;line-height:1.5;color:var(--dim);margin-top:4px}
+.why-f{position:sticky;top:110px;margin:0;height:min(72vh,620px);overflow:hidden;background:var(--sunk)}
+.why-f img{width:100%;height:115%;object-fit:cover;display:block}
+.why-f figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(11,29,58,.9) 40%);color:#dfe6f3;font-size:17px;line-height:1.35}
+.why-f b{color:#fff;display:block}
+@media(max-width:1000px){.why-g{grid-template-columns:1fr}.why-h,.why-f{position:static}.why-f{height:360px}}
+/* anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px;align-items:start}
+.anat-l{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.anat-l li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 20px;background:var(--panel);box-shadow:inset 3px 0 0 transparent;transition:background .3s,box-shadow .3s,opacity .3s;opacity:.55;min-height:16vh;align-content:center}
+.anat-l li.on{opacity:1;background:#fff;box-shadow:inset 3px 0 0 var(--brand)}
+.an{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);font-weight:700;font-size:14px;font-feature-settings:"tnum";transition:background .3s,color .3s}
+.anat-l li.on .an{background:var(--brand);color:#fff;border-color:var(--brand)}
+.anat-l h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.anat-l p{font-size:15px;line-height:1.5;color:var(--dim);margin-top:4px}
+.anat-f{position:sticky;top:96px}
+.anat-im{position:relative;background:#f3f5f8;box-shadow:inset 0 0 0 1px var(--line)}
+.anat-im img{width:100%;height:auto;display:block}
+.pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;display:grid;place-items:center;font:700 12px/1 inherit;font-style:normal;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 6px 14px -6px rgba(0,0,0,.4);transition:transform .3s,background .3s,color .3s}
+.pin.on{background:var(--brand);color:#fff;transform:scale(1.25);box-shadow:0 0 0 6px rgba(9,76,178,.18),0 6px 14px -6px rgba(0,0,0,.4)}
+@media(max-width:900px){.anat{grid-template-columns:1fr}.anat-f{position:static;order:-1}.anat-l li{opacity:1;min-height:0}}
+/* ===== v2: floating nav ===== */
+.hdr{inset:12px 0 auto}
+.hdr .shell{max-width:1320px;margin:0 auto;width:calc(100% - 2*max(2.4vw,10px));height:60px;padding:0 10px 0 22px;background:rgba(7,14,28,.5);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 20px 40px -24px rgba(0,0,0,.6);transition:background .3s}
+.hdr.s{background:none;box-shadow:none;backdrop-filter:none}
+.hdr.s .shell{background:rgba(7,14,28,.86)}
+.hdr .logo img{height:18px}
+/* ===== v2: hero over Dubai ===== */
+.h2o{position:relative;height:100svh;min-height:680px;overflow:hidden;isolation:isolate;color:#fff;background:#0b1d3a}
+.h2o-bg{position:absolute;inset:0;z-index:-3;will-change:transform}
+.h2o-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.h2o-veil{position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 50% at 50% 48%,rgba(6,22,48,.42),transparent 75%),linear-gradient(180deg,rgba(6,22,48,.6) 0%,rgba(6,22,48,.2) 40%,rgba(6,22,48,.1) 60%,rgba(6,22,48,.55) 100%)}
+.float{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ft{position:absolute;left:0;top:0;width:240px;opacity:0;will-change:transform,opacity;transform-origin:50% 50%;backface-visibility:hidden}
+.ft img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,4/3);object-fit:cover;background:#0b1d3a;box-shadow:0 24px 40px -22px rgba(0,0,0,.5)}
+.ft.lt img{object-fit:contain;padding:7%;background:#f3f5f8}
+.h2o-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px max(4.5vw,18px) 60px}
+.h2o-c h1{font-size:clamp(46px,7vw,112px);font-weight:600;letter-spacing:-.055em;line-height:.95;max-width:13ch}
+.h2o-c .lede{color:#fff;margin:26px auto 0;max-width:46ch}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;padding:8px 14px;margin-bottom:26px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.pill::before{content:"";width:7px;height:7px;background:#5fe3a1;box-shadow:0 0 0 4px rgba(95,227,161,.25)}
+.h2o-cta{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.btn.gh{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+.btn.gh:hover{background:#fff;color:var(--ink)}
+.h2o-foot{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;gap:18px;padding:0 max(4.5vw,18px);font-size:13px;font-weight:600;color:#eef3fb}
+.h2o-line{flex:1;height:1px;background:rgba(255,255,255,.3);overflow:hidden}
+.h2o-line i{display:block;height:100%;width:30%;background:#fff;animation:sweep 2.6s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@media(max-width:760px){.ft{width:150px}.h2o-foot span:last-child{display:none}}
+/* ===== v2: numbered chapters (Floema) ===== */
+.cols-h{margin-bottom:48px}
+.col{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.col:nth-of-type(even) .col-im{order:2}
+.col-im{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--sunk)}
+.col-im.lt{background:#f3f5f8}.col-im.dk{background:var(--dark)}
+.col-im img{width:100%;height:112%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.col-im.lt img{object-fit:contain;height:100%;padding:5%}
+.col-im .loop{position:absolute;inset:0}
+.col-im:hover img{transform:scale(1.04)}
+.col-tx{display:grid;gap:12px;align-content:center}
+.col-n{font-size:clamp(64px,8vw,128px);font-weight:600;letter-spacing:-.07em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--brand);margin-bottom:10px}
+.col-tx .eyebrow{margin:0}
+.col-tx h3{font-size:clamp(32px,3.4vw,50px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.col-tx p{color:var(--dim);font-size:17px;line-height:1.55;max-width:42ch}
+.col-c{font-size:14px;color:var(--faint);font-weight:600}
+.col-go{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--brand);text-decoration:none;margin-top:6px}
+.col-go svg{width:18px;height:18px;transition:transform .2s}.col-go:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.col{grid-template-columns:1fr}.col:nth-of-type(even) .col-im{order:0}}
+/* ===== v2: dark launch section ===== */
+.lc{position:relative;background:#050a14;color:#f3f3f3;padding:clamp(96px,12vw,170px) 0 clamp(80px,9vw,130px);overflow:hidden;isolation:isolate}
+.lc-sky{position:absolute;left:0;right:0;top:0;height:min(110vh,1000px);z-index:-1;opacity:.55;overflow:hidden}
+.lc-sky img{width:100%;height:120%;object-fit:cover;object-position:50% 70%}
+.lc-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050a14 0%,rgba(5,10,20,.2) 30%,rgba(5,10,20,.35) 65%,#050a14 100%)}
+.lc-h{text-align:center;font-weight:500;letter-spacing:-.045em;font-size:clamp(36px,4.6vw,64px);max-width:20ch;margin:0 auto}
+.lc .nums.lc-nums{grid-template-columns:repeat(2,minmax(0,1fr));border:0;max-width:900px;margin:56px auto 0;gap:0}
+.lc .nums.lc-nums div{text-align:center;padding:30px 10px;border-top:1px solid rgba(255,255,255,.1)}
+.lc .nums.lc-nums b{font-size:clamp(56px,8vw,120px);font-weight:500;letter-spacing:-.06em;color:#fff}
+.lc .nums.lc-nums span{color:#aab4c6;font-size:16px}
+.lc-sys{margin-top:clamp(96px,11vw,160px)}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:48px}
+.bc{position:relative;background:linear-gradient(180deg,#0f1626,#0a0f1b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:26px;display:flex;flex-direction:column;gap:10px;min-height:460px;overflow:hidden}
+.bc::before{content:"";position:absolute;inset:auto -30% -40% -30%;height:70%;background:radial-gradient(closest-side,rgba(9,76,178,.35),transparent);pointer-events:none}
+.bk{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8ea2c4}
+.bc h3{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.bc p{color:#9aa6ba;font-size:15px;line-height:1.5}
+.ui{margin-top:auto;position:relative}
+.ui-kw{display:grid;gap:8px}
+.ui-kw div{display:grid;grid-template-columns:118px 1fr 74px;align-items:center;gap:10px;font-size:13px;color:#c9d2e2;background:rgba(255,255,255,.04);padding:10px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.ui-kw i{height:6px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.ui-kw i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2f7cf2,#7fa6f4);transform-origin:0 50%;transform:scaleX(var(--v));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ui-kw b{text-align:right;font-weight:600;color:#fff;font-feature-settings:"tnum"}
+.ui-kw .alert{display:block;grid-template-columns:none;background:rgba(240,170,60,.12);color:#f3c27a;box-shadow:inset 0 0 0 1px rgba(240,170,60,.3);font-weight:600}
+.ui-steps{list-style:none;padding:0;display:grid;gap:8px}
+.ui-steps li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;font-size:14px;color:#c9d2e2;padding:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:opacity .4s,background .4s}
+.ui-steps i{width:26px;height:26px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);color:transparent;transition:background .3s,color .3s}
+.ui-steps i svg{width:14px;height:14px}
+.ui-steps em{font-style:normal;font-size:12px;color:#7e8aa0;transition:color .3s}
+.ui-steps li.ok i{background:#fff;color:#0a0f1b;box-shadow:none}
+.ui-steps li.ok em{color:#5fe3a1}
+.ui-steps li.run i{box-shadow:inset 0 0 0 1.5px #7fa6f4;animation:spin 1s linear infinite;border-top:1.5px solid transparent}
+.ui-steps li.wait{opacity:.4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ui-ask .q{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:16px;font-size:15px;color:#fff;min-height:78px}
+.caret{display:inline-block;width:2px;height:1.1em;background:#7fa6f4;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ui-ask .r{margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 16px;background:rgba(95,227,161,.08);box-shadow:inset 0 0 0 1px rgba(95,227,161,.3);transition:opacity .5s,transform .5s}
+.ui-ask .r b{color:#5fe3a1;font-size:14px}.ui-ask .r span{grid-column:1;color:#c9d2e2;font-size:13px}.ui-ask .r em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700;font-size:22px;color:#fff}
+.ui-ask .r.hide{opacity:0;transform:translateY(8px)}
+.lc-cust{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 32px;margin-top:48px;color:#aab4c6;font-size:15px}
+.lc-cust .used{color:#fff}
+@media(max-width:980px){.bento{grid-template-columns:1fr}.bc{min-height:0}.ui{margin-top:24px}}
+/* ===== v2: FAQ ===== */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.fqs{display:grid;gap:8px}
+.fq{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 24px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary i{position:relative;width:14px;height:14px;flex:none}
+.fq summary i::before,.fq summary i::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:currentColor;transition:transform .3s}
+.fq summary i::after{transform:rotate(90deg)}
+.fq[open] summary i::after{transform:rotate(0)}
+.fq[open]{background:#fff}
+.fq p{padding:0 24px 24px;color:var(--dim);line-height:1.6;max-width:62ch}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+/* ===== v2: Dubai behind page headers ===== */
+.ph.dxb{isolation:isolate}
+.ph .float{z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.ph .ft img{box-shadow:0 20px 36px -20px rgba(0,0,0,.7)}
+.ph-bg{position:absolute;inset:0;z-index:-2}
+.ph-bg img{width:100%;height:120%;object-fit:cover;object-position:50% 55%}
+.ph.dxb::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,29,58,.94) 0%,rgba(11,29,58,.78) 50%,rgba(11,29,58,.55) 100%),linear-gradient(0deg,var(--navy),transparent 40%)}
+/* ===== variant A: Floema stream on a light canvas ===== */
+.v-a .h2o{background:#efede8;color:var(--ink)}
+.v-a .h2o-bg,.v-a .h2o-veil{display:none}
+.v-a .h2o-c h1{color:var(--ink)}
+.v-a .h2o-c .lede{color:var(--dim)}
+.v-a .pill{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:none}
+.v-a .h2o .btn.w{background:var(--ink);color:#fff}
+.v-a .h2o .btn.gh{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);backdrop-filter:none}
+.v-a .h2o .btn.gh:hover{background:var(--ink);color:#fff}
+.v-a .h2o-foot{color:var(--dim)}.v-a .h2o-line{background:var(--line)}.v-a .h2o-line i{background:var(--ink)}
+.v-a .h2o .ft img{box-shadow:0 14px 26px -16px rgba(0,0,0,.35)}
+.v-a .ph-bg{display:none}
+.v-a .hdr .shell{background:rgba(22,22,19,.9)}
+.v-a .ph.dxb::before{background:radial-gradient(80% 90% at 75% 50%,rgba(9,76,178,.25),transparent 70%)}
+/* ===== variant B: Dubai view, no flying images ===== */
+.v-b .float{display:none}
+/* film */
+.vx{position:relative;height:100svh;overflow:hidden;background:var(--canvas)}
+.vx .film{position:absolute;inset:0;clip-path:inset(9% 7% 9% 7%);will-change:clip-path}
+.vx.navyb{background:var(--navy)}
+.film video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vx .cap{position:absolute;left:0;right:0;top:50%;z-index:2;text-align:center;color:#fff;transform:translateY(-50%);pointer-events:none;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.vx .cap h2{font-size:clamp(44px,8vw,120px);letter-spacing:-.06em;font-weight:700}
+.ctl{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);z-index:3;display:flex;gap:8px;align-items:center}
+.ctl button{width:48px;height:48px;border-radius:3px;border:0;background:rgba(11,29,58,.7);backdrop-filter:blur(8px);color:#fff;cursor:pointer;display:grid;place-items:center}
+.ctl button:hover{background:var(--brand)}
+.ctl svg{width:18px;height:18px}
+.film .prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.2);z-index:3}
+.film .prog span{display:block;height:100%;width:0;background:var(--sky)}
+@media(max-width:760px){.vx{height:auto;aspect-ratio:16/10}.vx .film{clip-path:none}}
+
+/* features & numbers */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cell{background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px;min-height:280px;transition:background .3s}
+.cell:hover{background:#fff}
+.cell .ic{width:44px;height:44px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);border-radius:3px;margin-bottom:auto}
+.cell .ic svg{width:22px;height:22px}
+.cell h3{font-size:22px;margin-top:28px}
+.cell p{color:var(--dim);font-size:16px}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.nums div{padding:28px 16px 0 0}
+.nums b{display:block;font-size:clamp(44px,5.4vw,76px);font-weight:700;letter-spacing:-.06em;line-height:1;color:var(--brand);white-space:nowrap}
+.nums span{color:var(--dim);font-size:15px}
+.navy .nums{border-color:rgba(255,255,255,.15)}.navy .nums b{color:#fff}.navy .nums span{color:#c3cde0}
+@media(max-width:800px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* pipeline */
+.pipe{position:relative;margin-top:56px}
+.pipe .rail{position:absolute;left:44px;right:44px;top:43px;height:2px;background:rgba(255,255,255,.15)}
+.pipe .rail i{display:block;height:100%;width:100%;background:var(--sky);transform:scaleX(0);transform-origin:0 50%}
+.stp{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.stp .node{width:88px;height:88px;display:grid;place-items:center;background:#13294d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);color:#c3cde0;margin-bottom:22px;transition:background .35s,color .35s}
+.stp .on .node{background:var(--brand);color:#fff}
+.stp .node svg{width:30px;height:30px}
+.stp h3{font-size:20px;margin-bottom:8px}.stp p{font-size:15px;color:#c3cde0}
+@media(max-width:900px){.stp{grid-template-columns:1fr;gap:24px}.pipe .rail{display:none}.stp>div{display:grid;grid-template-columns:72px 1fr;gap:16px}.stp .node{width:72px;height:72px;margin:0}}
+
+/* ktrack timeline */
+.life{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.life .stick{position:sticky;top:110px}
+.life ol{list-style:none;margin:0;padding:0;position:relative}
+.life ol::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.life .fill{position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:var(--brand);transform:scaleY(0);transform-origin:top}
+.life li{position:relative;display:grid;grid-template-columns:48px 1fr;gap:22px;padding-bottom:44px}
+.life .dot{width:48px;height:48px;background:var(--canvas);box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font-weight:700;color:var(--faint);z-index:1;transition:.35s}
+.life li.on .dot{background:var(--brand);box-shadow:none;color:#fff}
+.life li h3{font-size:23px;margin:10px 0 8px}.life li p{color:var(--dim)}
+.cert{margin-top:32px;background:var(--panel);padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.qr{width:88px;height:88px;background:#fff;padding:7px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:4px 10px;background:#d9e9df;color:var(--ok);margin-bottom:6px}
+@media(max-width:860px){.life{grid-template-columns:1fr}.life .stick{position:static}}
+
+/* industries */
+.tabs{display:inline-flex;background:var(--sunk);padding:4px;margin:8px 0 40px}
+.tabs button{min-height:46px;padding:0 22px;border:0;background:transparent;font:600 16px Geist,sans-serif;color:var(--dim);cursor:pointer;border-radius:2px;display:flex;align-items:center;gap:8px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.sector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.sector .img{position:relative;overflow:hidden;min-height:420px;background:var(--deep)}
+.sector .img img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}
+.sector .tx{background:var(--panel);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:18px}
+.sector .tx p{color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;font-weight:600;padding:6px 10px;background:var(--canvas)}
+.chips.sig span{background:var(--brand-soft);color:var(--brand)}
+.sector:nth-of-type(2n) .img{order:2}
+@media(max-width:860px){.sector{grid-template-columns:1fr}.sector .img{min-height:280px}.sector:nth-of-type(2n) .img{order:0}}
+.ind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ind{grid-template-columns:1fr}}
+
+/* pilot (existing site element) */
+.pilot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:8px}
+.pilot .big{background:var(--brand);color:#fff;padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;gap:22px}
+.pilot .big h2{font-size:clamp(44px,6.4vw,100px);letter-spacing:-.06em;line-height:.92;font-weight:700}
+.pilot .big p{color:#d6dff0;max-width:46ch}
+.pilot .side{background:var(--panel);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px}
+.pilot .price{font-size:clamp(44px,5vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.pilot ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pilot li{display:flex;gap:10px}.pilot li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;background:var(--brand)}
+@media(max-width:860px){.pilot{grid-template-columns:1fr}}
+
+/* about */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.story p+p{margin-top:18px}
+.quote{margin:0}
+.quote .qm{display:block;font-size:clamp(96px,10vw,150px);line-height:.6;height:.42em;font-weight:700;color:var(--brand);margin-top:12px}
+.quote blockquote{margin:0}
+.quote blockquote .lede:first-child{font-size:clamp(22px,2.2vw,30px);line-height:1.3;letter-spacing:-.02em;color:var(--ink,#26251e)}
+.quote figcaption{display:flex;align-items:center;gap:14px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(38,37,30,.15)}
+.quote figcaption img{width:56px;height:56px;object-fit:cover;object-position:50% 20%}
+.quote figcaption span{display:flex;flex-direction:column;font-size:14px;color:var(--dim)}
+.quote figcaption b{font-size:17px;color:var(--ink,#26251e);font-weight:600}
+
+.story .img{position:relative;overflow:hidden;min-height:520px}
+.story .img img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover}
+@media(max-width:860px){.story{grid-template-columns:1fr}.story .img{min-height:320px}}
+.creds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.creds div{background:var(--panel);padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.creds b{font-size:19px;letter-spacing:-.02em;line-height:1.2}.creds span{color:var(--dim);font-size:15px}
+@media(max-width:900px){.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mem{position:relative;aspect-ratio:3/4;background:var(--navy);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.mem .mono{position:absolute;z-index:-1;top:10px;left:16px;font-size:clamp(80px,8.6vw,124px);font-weight:800;letter-spacing:-.07em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(127,166,244,.45);transition:transform .5s,-webkit-text-stroke-color .4s}
+.mem:hover .mono{transform:translateY(-6px);-webkit-text-stroke-color:rgba(127,166,244,.9)}
+.mem::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--sky);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s}
+.mem:hover::after{transform:none}
+.mem.f{background:var(--brand)}
+.mem img.pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s}.mem:has(img.pic)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 55%,rgba(11,29,58,.92))}.mem:hover img.pic{transform:scale(1.04)}.mem.f .mono{-webkit-text-stroke-color:rgba(255,255,255,.4)}
+.mem b{font-size:20px;letter-spacing:-.03em;line-height:1.1}.mem span{font-size:14px;color:#c3cde0;margin-top:4px}
+@media(max-width:1000px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px}
+.reach{background:var(--navy);color:#fff;padding:clamp(24px,3vw,44px);display:grid;gap:22px;align-content:start}
+.reach small{display:block;color:#9fb0d3;font-size:14px}.reach b{font-weight:600}
+.form{background:var(--panel);padding:clamp(24px,3vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:16px Geist,sans-serif;color:var(--ink);background:#fff;border:1.5px solid rgba(38,37,30,.2);border-radius:3px;padding:12px 14px;min-height:50px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--brand)}
+.form textarea{min-height:130px;resize:vertical}
+.note{grid-column:1/-1;font-size:14px;color:var(--dim);min-height:1.4em}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}@media(max-width:520px){.form{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#9fb0d3;padding:64px 0 32px;font-size:15px}
+footer .shell{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer b{display:block;color:#fff;margin-bottom:12px;font-weight:600}
+footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+footer{padding-bottom:0}
+.ft-art{position:relative;height:clamp(300px,40vw,600px);margin-top:56px;overflow:hidden}
+.ft-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ft-art::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--navy),rgba(11,29,58,0) 22%,rgba(11,29,58,0) 80%,rgba(11,29,58,.85))}
+footer .ft-art .shell{display:block;position:absolute;left:0;right:0;bottom:0;z-index:2}
+footer .ft-art .end{border-top:0;padding:0 0 28px;color:#c3cde0}
+body:not(.on-home) .ft-art{height:auto;margin-top:40px}
+body:not(.on-home) .ft-art canvas,body:not(.on-home) .ft-art::before{display:none}
+body:not(.on-home) footer .ft-art .shell{position:static}
+body:not(.on-home) footer .ft-art .end{border-top:1px solid rgba(255,255,255,.1);padding:24px 0 32px;color:inherit}
+
+footer .end{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){footer .shell{grid-template-columns:1fr 1fr}footer .shell>div:first-child{grid-column:1/-1}}
+.flag{position:fixed;right:14px;bottom:14px;z-index:60;background:var(--brand);color:#fff;font-weight:600;font-size:13px;padding:8px 12px;border-radius:3px}
+
+
+/* ---- alignment pass ---- */
+:root{--gut:max(4.5vw,18px);--edge:calc((100vw - min(1320px,100vw))/2 + var(--gut))}
+.ghost{display:none}
+.ph{padding:150px 0 96px}
+.ph .shell{grid-template-columns:minmax(0,1fr);gap:0}
+.ph .lede{margin-top:24px;max-width:58ch}
+.ph .shell:has(.win){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:860px){.ph .shell:has(.win){grid-template-columns:1fr}}
+.say-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start}
+.say-wrap .eyebrow{padding-top:14px}
+.say{max-width:none}
+@media(max-width:860px){.say-wrap{grid-template-columns:1fr}}
+.track{padding-left:var(--edge);padding-right:var(--edge)}
+.hs-top{padding-left:var(--gut);padding-right:var(--gut)}
+.vx .film{clip-path:none}
+.vx .ctl{left:calc(var(--edge) + 16px);bottom:calc(var(--vy,9%) + 16px)}
+@media(max-width:760px){.vx .ctl{left:16px;bottom:16px}}
+.nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nums div{padding-right:0}
+.nums b{font-size:clamp(38px,4.2vw,60px)}
+@media(max-width:800px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
+@media(max-width:760px){[data-h2o] .float{opacity:.4}}
+@media(max-width:860px){.shell.pp[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
+@media(max-width:560px){.nums b{font-size:40px}.lc .nums.lc-nums b{font-size:46px}.lc .nums.lc-nums span{font-size:14px}}
+.cell .ic{margin-bottom:28px}
+.cell h3{margin-top:0}
+.gal{gap:8px}
+#prod-gal{padding-top:72px}
+.tile-tx{display:grid;grid-template-rows:auto 1fr auto;gap:20px}
+.tile h3{font-size:clamp(26px,2.3vw,34px);white-space:nowrap}
+.tile .used{min-height:44px;padding-top:0}
+.spec li{border-radius:0;box-shadow:none;background:var(--panel)}
+.spec{gap:8px}
+.devhead{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:40px}
+.devhead .lede{max-width:58ch}
+.sec-head{margin-bottom:48px}
+.cust{background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.say .w{opacity:1}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"><img src="/media/logo-white.png" alt=""></div>
+
+<header class="hdr" id="hdr">
+  <div class="shell">
+    <a class="logo" href="#home" aria-label="Kuroshio AI home"><img src="/media/logo-white.png" alt="Kuroshio AI"></a>
+    <nav class="nav" id="nav">
+      <div class="dd" id="dd">
+        <button class="ddb" id="ddb" aria-expanded="false">Products <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddm">
+          <a href="#ksense" class="ddi"><span class="ddth"><img src="/media/ksense-device.webp" alt=""></span><span><b>KSense</b><small>Energy and machine health, on the Kuroshio Platform</small></span></a>
+          <a href="#ktrack" class="ddi"><span class="ddth"><img src="/media/ktrack-devices.webp" alt=""></span><span><b>KTrack</b><small>Inspections and verifiable certificates</small></span></a>
+          <a href="#custom" class="ddi"><span class="ddth dk"><img src="/media/custom-thumb.png" alt="" style="object-fit:cover;width:100%;height:100%"></span><span><b>Customised products</b><small>Hardware and software built around your team</small></span></a>
+          <a href="#products" class="ddsub">See all products</a>
+        </div>
+      </div>
+      <a href="#industries">Industries</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn w" href="#contact">Request a demo</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main data-page="home" data-title="Kuroshio AI">
+  <section class="h2o" data-h2o data-stream=".5,.5">
+    <div class="h2o-bg"><img src="/media/dxb-sea.webp" alt="The Dubai skyline seen across the sea on a clear day."></div>
+    <div class="h2o-veil"></div>
+    <canvas id="flow" aria-hidden="true" style="display:none"></canvas>
+    <div class="float" data-float aria-hidden="true"><div class="ft lt"><img src="/media/ksense-device.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-steel.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ktrack-devices.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/glass-manufacturing.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-mall.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/plastics-polymers.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ksense-exploded.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-bms.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/chiller-plant.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-food.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/riser-room.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-aluminium.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ksense-unit-devices.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/kuroshio-current.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/platform-hero.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ksense-device.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-steel.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ktrack-devices.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/glass-manufacturing.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-mall.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/plastics-polymers.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ksense-exploded.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-bms.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/chiller-plant.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-food.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/riser-room.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-aluminium.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ksense-unit-devices.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/kuroshio-current.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/platform-hero.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ksense-device.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-steel.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ktrack-devices.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/glass-manufacturing.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-mall.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/plastics-polymers.webp" alt="" decoding="async"></div><div class="ft lt"><img src="/media/ksense-exploded.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-bms.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/chiller-plant.webp" alt="" decoding="async"></div><div class="ft"><img src="/media/ind-food.webp" alt="" decoding="async"></div></div>
+    <div class="h2o-c">
+            <h1 data-split>Solutions built around your operation.</h1>
+      <p class="lede" data-in>We design the hardware, build the software and stay on to run it. Two solutions of our own for factories, buildings and inspection teams, and custom builds for the needs nothing off the shelf meets.</p>
+      <div class="h2o-cta" data-in><a class="btn w" href="#contact">Request a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn gh" href="#products">See the products</a></div>
+    </div>
+    <div class="h2o-foot"><span>Scroll to explore</span><span class="h2o-line"><i></i></span><span>Dubai · Trivandrum</span></div>
+  </section>
+
+  <section class="band">
+    <div class="shell say-wrap">
+      <span class="eyebrow">Why Kuroshio</span>
+      <p class="say" data-words>The Kuroshio is one of the strongest currents in the world, and almost nobody on a beach in Japan knows it is there. The data was always in the cable. We built the instruments to read it.</p>
+    </div>
+  </section>
+
+  <section class="lc">
+    <div class="lc-sky"><img src="/media/dxb-dusk.webp" alt="" data-par="14"></div>
+    <div class="shell">
+      <h2 class="lc-h" data-split>Small boxes. Big numbers.</h2>
+      <div class="nums lc-nums" data-nums></div>
+    </div>
+    <div class="shell lc-sys">
+      <h2 class="lc-h" data-split>The system behind every install.</h2>
+      <div class="bento">
+      <article class="bc" data-r><span class="bk">KSense</span><h3>Live power, per machine.</h3><p>Every reading is priced, so the machine that is burning money shows up first.</p>
+        <div class="ui ui-kw" data-kw><div><span>Chiller 1</span><i style="--v:.72"></i><b>156.8 kW</b></div><div><span>Air compressor</span><i style="--v:.48"></i><b>98.2 kW</b></div><div><span>Press line 2</span><i style="--v:.34"></i><b>71.5 kW</b></div><div><span>Cooling tower fan</span><i style="--v:.18"></i><b>32.1 kW</b></div><div class="alert">Peak 212 kW of 250 kW limit</div></div></article>
+      <article class="bc" data-r><span class="bk">KTrack</span><h3>Every certificate, checked.</h3><p>Nothing goes out until a reviewer signs it, and anyone can scan it later.</p>
+        <ol class="ui ui-steps" data-steps2><li class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></i>Inspection submitted<em>Complete</em></li><li class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></i>Reviewer approval<em>Approved</em></li><li class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></i>Certificate issued<em>KT-2026-0418</em></li><li class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></i>QR scanned on site<em>Valid</em></li></ol></article>
+      <article class="bc" data-r><span class="bk">Customised products</span><h3>From one line to a working tool.</h3><p>Describe the job. An engineer replies with a plan and a timeline within 24 hours.</p>
+        <div class="ui ui-ask" data-ask><div class="q"><span class="typed">Approve diesel top-ups from site, with photos</span><span class="caret"></span></div><div class="r"><b>Plan ready</b><span>Phone form, manager approval, weekly report</span><em>24 h</em></div></div></article>
+    </div>
+      <div class="lc-cust" data-r><span>Running today at</span><span class="used"><img class="tkm" src="/media/tkm.webp" alt="">TKM College of Engineering</span><span class="used"><img src="/media/kee-safety.png" alt="">Kee Safety</span></div>
+    </div>
+  </section>
+
+  <section class="hs" id="hs">
+    <div class="shell hs-top">
+      <div><span class="eyebrow">What we build</span><h2 data-split style="max-width:16ch">Two solutions of our own, and solutions built for you.</h2></div>
+      <div class="hs-prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="track" id="track">
+      <article class="panel">
+        <div class="tx"><span class="eyebrow" style="margin:0">Energy and machine health</span><h3 style="font-size:clamp(36px,4vw,56px);font-weight:700">KSense</h3><p>Clamp-on meters read any three-phase machine every 40 seconds, through the Kuroshio Platform. See what each machine costs and hear about a failing bearing weeks before it stops.</p><ul><li>EnergyIQ, cost per machine</li><li>Predictive maintenance</li><li>Digital logbook</li><li>Carbon tracking</li></ul><a class="btn w" href="#ksense">Explore KSense <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="lp"><div class="loop" data-loop="kp"></div></div>
+      </article>
+      <article class="panel">
+        <div class="tx"><span class="eyebrow" style="margin:0">Inspections and certificates</span><h3 style="font-size:clamp(36px,4vw,56px);font-weight:700">KTrack</h3><p>For inspection and certification companies. Inspectors report from their phone, a reviewer signs off, and each certificate carries a QR code that shows whether it is still valid.</p><ul><li>Inspections on the inspector's phone</li><li>Approval before any certificate is issued</li><li>QR verification on every certificate</li><li>WhatsApp and email expiry alerts</li></ul><a class="btn w" href="#ktrack">Explore KTrack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="lp"><div class="loop" data-loop="kt"></div></div>
+      </article>
+      <article class="panel">
+        <div class="tx"><span class="eyebrow" style="margin:0">Built around your team</span><h3 style="font-size:clamp(36px,4vw,56px);font-weight:700">Customised products</h3><p>Hardware and software for the work that does not fit anyone else's product. Write it in a line, and an engineer replies within 24 hours with a plan and a timeline.</p><ul><li>Requests raised from the site, on a phone</li><li>Approvals that do not sit in an inbox</li><li>One register instead of five spreadsheets</li><li>WhatsApp alerts when a person needs to act</li></ul><a class="btn w" href="#custom">Explore customised products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="lp"><div class="loop" data-loop="ks"></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band"><div class="shell">
+    <div class="devhead"><div><span class="eyebrow">On the desk and in the field</span><h2 data-split style="max-width:18ch">Both products, on every screen your team uses.</h2></div></div>
+    <div class="duo2">
+      <a class="show" href="#ktrack" data-r><div class="show-img"><img src="/media/ktrack-devices.webp" alt="KTrack certificate register on a laptop and a scanned valid certificate on a phone."></div><div class="show-tx"><div><h3>KTrack</h3><p>The certificate register for reviewers, and QR proof on any phone.</p></div><span class="used"><img src="/media/kee-safety.png" alt="">Customer: Kee Safety</span><span class="tile-go">Explore KTrack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a class="show" href="#ksense" data-r><div class="show-img"><img src="/media/ksense-unit-devices.webp" alt="KSense edge unit with its energy dashboard on a laptop and live alerts on a phone."></div><div class="show-tx"><div><h3>KSense</h3><p>The edge unit at the panel, and energy, cost, carbon and alerts on screen.</p></div><span class="used"><img class="tkm" src="/media/tkm.webp" alt="">Customer: TKM College of Engineering</span><span class="tile-go">Explore KSense <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    </div>
+  </div></section>
+
+  <section class="band why"><div class="shell why-g">
+    <div class="why-h"><span class="eyebrow">Why Kuroshio</span><h2 data-split>Six reasons teams pick us.</h2><p class="lede">Most monitoring projects stall on wiring, IT approvals or dashboards nobody opens. We designed around all three.</p></div>
+    <ol class="why-l"><li data-r><span class="wn">01</span><div><h3>Clamp-on, no rewiring</h3><p>Sensors go on the cables at the panel. The line keeps running while we install.</p></div></li><li data-r><span class="wn">02</span><div><h3>Live in 24 hours</h3><p>From the first clamp to a working dashboard the next day.</p></div></li><li data-r><span class="wn">03</span><div><h3>Its own cellular link</h3><p>Readings leave over the unit's SIM, not through your IT network.</p></div></li><li data-r><span class="wn">04</span><div><h3>Cost per machine</h3><p>Every reading is priced, so you see which machine is burning money.</p></div></li><li data-r><span class="wn">05</span><div><h3>Warnings weeks ahead</h3><p>Bearing wear and phase imbalance show up in the current long before a breakdown.</p></div></li><li data-r><span class="wn">06</span><div><h3>Built by us, end to end</h3><p>Hardware, cloud and apps come from one team you can call.</p></div></li></ol>
+    <figure class="why-f" data-r><img src="/media/ind-bms.webp" alt="Air handling units in a building plant room." data-par="10"><figcaption>Read at the panel. <b>Acted on from the phone.</b></figcaption></figure>
+  </div></section>
+
+  <section class="band"><div class="shell faq">
+    <div><span class="eyebrow">Questions</span><h2 data-split>Asked on almost every site visit.</h2><p class="lede" style="margin-top:20px">Anything else, ask us directly. An engineer replies, not a sales team.</p><a class="btn p" href="#contact" style="margin-top:28px">Ask a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="fqs"><details class="fq" data-r><summary>How long does installation take?<i></i></summary><p>One afternoon per panel. The clamp-on sensors go on the cables while the line keeps running, and the dashboard is live within 24 hours.</p></details><details class="fq" data-r><summary>Do you need access to our PLC, BMS or network?<i></i></summary><p>No. KSense reads current at the panel and sends readings over its own encrypted SIM link, so nothing touches your control system or IT network.</p></details><details class="fq" data-r><summary>Which machines can KSense read?<i></i></summary><p>Anything on three-phase power: motors, compressors, pumps, chillers, furnaces, fans and more.</p></details><details class="fq" data-r><summary>How does KTrack verify a certificate?<i></i></summary><p>Every certificate carries a QR code. Anyone who scans it sees whether it is valid, who approved it and when the next inspection is due.</p></details><details class="fq" data-r><summary>How does a pilot work?<i></i></summary><p>The pilot covers one machine for four weeks. If the numbers do not convince you, we refund 75% of the fee.</p></details></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="shell" data-pilot></div></section>
+</main>
+
+<!-- ============ PRODUCTS ============ -->
+<main data-page="products" data-title="Products | Kuroshio AI" hidden>
+  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-arab.webp" alt=""></div><span class="ghost">Products</span><div class="shell"><div><span class="eyebrow">Products and services</span><h1 data-split>What we build.</h1></div><p class="lede" data-in>Two solutions of our own, and customised hardware and software for teams whose work does not fit anything off the shelf. Pick one to see how it works, who uses it, and the film.</p></div></section>
+  <section class="band" id="prod-gal"><div class="shell gal">
+    <a class="tile" href="#ksense" data-r><div class="tile-img lt"><img src="/media/ksense-unit-devices.webp" alt="KSense device with its dashboard on a laptop and phone"></div><div class="tile-tx"><div><h3>KSense</h3><p>Energy and machine health, on the Kuroshio Platform</p></div><span class="used"><img class="tkm" src="/media/tkm.webp" alt="">Customer: TKM College of Engineering</span><span class="tile-go">View product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="tile" href="#ktrack" data-r><div class="tile-img lt"><img src="/media/ktrack-devices.webp" alt="KTrack on a laptop and a phone"></div><div class="tile-tx"><div><h3>KTrack</h3><p>Inspections and certificates anyone can verify</p></div><span class="used"><img src="/media/kee-safety.png" alt="">Customer: Kee Safety</span><span class="tile-go">View product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="tile" href="#custom" data-r><div class="tile-img"><div class="loop" data-loop="ks"></div></div><div class="tile-tx"><div><h3>Customised products</h3><p>Hardware and software built around how your team works</p></div><span class="used" style="color:var(--dim)">Built to order</span><span class="tile-go">View product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="shell" data-pilot></div></section>
+</main>
+
+<!-- ============ KSENSE ============ -->
+<main data-page="ksense" data-title="KSense | Kuroshio AI" hidden>
+  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-night.webp" alt=""></div><span class="ghost">KSense</span><div class="shell"><div><span class="eyebrow">KSense, on the Kuroshio Platform</span><h1 data-split>What every machine costs, and when it will fail.</h1><p class="lede" data-in style="margin-top:24px">If it runs on three-phase power, the same sensing layer reads it. No PLC, no BMS, no controls work.</p><span class="used" data-in style="margin-top:22px"><img class="tkm" src="/media/tkm.webp" alt="">Customer: TKM College of Engineering</span></div></div></section>
+  <section class="vx" data-vx>
+    <div class="film"><video src="/media/ksense.mp4" muted playsinline loop preload="metadata"></video><div class="prog"><span></span></div></div>
+    <div class="ctl"><button class="pp" aria-label="Play video"></button><button class="mu" aria-label="Unmute video"></button></div>
+  </section>
+  <section class="band"><div class="shell"><span class="eyebrow">Customer</span><div class="cust" data-r><img class="tkm" src="/media/tkm.webp" alt="TKM College of Engineering"><div><h3>TKM College of Engineering</h3><p>Running KSense on the Kuroshio Platform. Clamp-on meters read their three-phase machines every 40 seconds, with no changes to the control system.</p></div><a class="btn p" href="#contact">Become a customer</a></div></div></section>
+  <section class="band" style="padding-top:0"><div class="shell">
+    <div class="devhead"><div><span class="eyebrow">The hardware and the dashboard</span><h2 data-split style="max-width:18ch">One small box per panel. Every parameter on your screen.</h2></div><p class="lede">The KSense edge unit clamps on at the panel and sends readings over its own cellular link. The dashboard turns them into energy, cost, peak demand, carbon and the alerts to look at first.</p></div>
+    <div class="devs" data-devs><img src="/media/ksense-unit-devices.webp" alt="The KSense edge unit with its antenna in front of a laptop showing the KSense energy dashboard and a phone showing live alerts and live power per machine."></div>
+    <p style="font-size:14px;color:var(--faint);margin-top:10px">Dashboard screens use sample data.</p>
+    <ul class="spec" data-r style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px"><li><b>40 s</b><span>between readings</span></li><li><b>4</b><span>signals: current, vibration, temperature, energy</span></li><li><b>SIM</b><span>encrypted over Etisalat or du</span></li><li><b>1</b><span>afternoon to install, line keeps running</span></li></ul>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="shell">
+    <span class="eyebrow">Four modules, one sensing layer</span><h2 data-split style="max-width:18ch;margin-bottom:48px">Energy, health, history and carbon, per machine.</h2>
+    <div class="grid4" data-feats></div>
+  </div></section>
+  
+  <section class="band navy" id="platform"><div class="shell">
+    <span class="eyebrow">Kuroshio Platform architecture</span><h2 data-split style="max-width:20ch">From clamp-on sensor to live dashboard in 24 hours.</h2>
+    <div class="pipe" data-pipe><div class="rail"><i></i></div><div class="stp" data-steps5></div></div>
+    <div class="nums" data-nums style="margin-top:80px"></div>
+  </div></section>
+  <section class="band"><div class="shell" data-pilot></div></section>
+</main>
+
+<!-- ============ KTRACK ============ -->
+<main data-page="ktrack" data-title="KTrack | Kuroshio AI" hidden>
+  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-fountain.webp" alt=""></div><span class="ghost">KTrack</span><div class="shell"><div><span class="eyebrow">KTrack, certificates</span><h1 data-split>Every certificate. Every expiry.</h1><p class="lede" data-in style="margin-top:24px">Inspectors report from their phone, a reviewer approves, and every certificate carries a QR code anyone can check.</p><span class="used" data-in style="margin-top:22px"><img src="/media/kee-safety.png" alt="">Customer: Kee Safety</span></div>
+</div></section>
+  <section class="vx" data-vx>
+    <div class="film"><video src="/media/ktrack.mp4" muted playsinline loop preload="metadata"></video><div class="prog"><span></span></div></div>
+    <div class="ctl"><button class="pp" aria-label="Play video"></button><button class="mu" aria-label="Unmute video"></button></div>
+  </section>
+  <section class="band"><div class="shell"><span class="eyebrow">Customer</span><div class="cust" data-r><img src="/media/kee-safety.png" alt="Kee Safety"><div><h3>Kee Safety</h3><p>Uses KTrack to run inspections and certificates: inspectors report from their phones, reviewers approve, and every certificate can be checked by QR.</p></div><a class="btn p" href="#contact">Become a customer</a></div></div></section>
+  
+  <section class="band" style="padding-top:0"><div class="shell">
+    <div class="devhead"><div><span class="eyebrow">Office and field</span><h2 data-split style="max-width:16ch">The register on the laptop. The proof in the pocket.</h2></div><p class="lede">Reviewers see every certificate, expiry and approval in one register. On site, anyone scans the QR with a phone and sees whether it is valid.</p></div>
+    <div class="devs" data-devs><img src="/media/ktrack-devices.webp" alt="KTrack on a laptop showing the certificate register, and on a phone showing a scanned certificate marked valid."></div>
+    <p style="font-size:14px;color:var(--faint);margin-top:10px">Illustrative screens with sample data.</p>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="shell life">
+    <div class="stick"><span class="eyebrow">How it works</span><h2 data-split>One certificate, start to finish.</h2><p class="lede" style="margin-top:18px">Every step is logged. A failed item blocks issue, so nothing goes out without a second pair of eyes.</p>
+      <div class="cert"><svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" data-qr aria-hidden="true"></svg><div><span class="status">Valid</span><b style="display:block">Certificate KT-2026-0418</b><span style="font-size:14px;color:var(--dim)">Chain hoist, 5 t. Sample certificate.</span></div></div>
+    </div>
+    <ol data-life><span class="fill"></span></ol>
+  </div></section>
+  <section class="band navy"><div class="shell" style="display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap"><div><span class="eyebrow">Moving from spreadsheets</span><h2 data-split style="max-width:16ch">Bring us your Excel register.</h2><p class="lede" style="margin-top:18px">KTrack validates every row, shows errors before importing and never overwrites. We would load your current certificates for you.</p></div><a class="btn w" href="#contact">Talk to us about KTrack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+</main>
+
+<!-- ============ CUSTOM ============ -->
+<main data-page="custom" data-title="Customised products | Kuroshio AI" hidden>
+  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-haze.webp" alt=""></div><span class="ghost">Custom</span><div class="shell"><div><span class="eyebrow">Customised products</span><h1 data-split>Solutions for the work nobody else's fits.</h1></div><p class="lede" data-in>Hardware and software built around the way your team already works. Say what you need in a sentence, and an engineer replies within 24 hours.</p></div></section>
+  <section class="band"><div class="shell pp" style="grid-template-columns:minmax(0,4fr) minmax(0,8fr)" data-r>
+    <div class="tx"><span class="eyebrow" style="margin:0">Say it, and it becomes a tool</span><h3>A sentence in, a working tool out.</h3><p class="lede" style="font-size:17px">Three examples: purchase requests, forklift inspections and an equipment register, each started from one plain line.</p></div>
+    <div class="lp"><div class="loop" data-loop="ks"></div></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="shell"><span class="eyebrow">How it works</span><h2 data-split style="margin-bottom:40px">Write it in a line.</h2>
+    <div class="how"><div data-r><b>1</b><h3>Write it in a line</h3><p>A product question or a tool you wish existed. Rough is fine.</p></div><div data-r><b>2</b><h3>An engineer replies within 24 hours</h3><p>The person who would build or install it, by email or WhatsApp.</p></div><div data-r><b>3</b><h3>You get a plan and a timeline</h3><p>What we would set up, what it needs from your side, and how long it takes.</p></div></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="shell"><span class="eyebrow">What teams ask for</span><div class="grid4"><div class="cell" data-r><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Requests from site</h3><p>Raised on a phone, where the work happens.</p></div><div class="cell" data-r><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h3>Approvals that move</h3><p>No request sitting in someone's inbox.</p></div><div class="cell" data-r><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>One register</h3><p>Instead of five spreadsheets that disagree.</p></div><div class="cell" data-r><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>WhatsApp alerts</h3><p>Only when a person needs to act.</p></div></div></div></section>
+  <section class="band navy"><div class="shell" style="display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap"><div><span class="eyebrow">Start here</span><h2 data-split style="max-width:16ch">Describe the tool you wish existed.</h2></div><a class="btn w" href="#contact">Write it in a line <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+</main>
+
+<!-- ============ INDUSTRIES ============ -->
+<main data-page="industries" data-title="Industries | Kuroshio AI" hidden>
+  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-dusk.webp" alt=""></div><span class="ghost">Industries</span><div class="shell"><div><span class="eyebrow">Industries</span><h1 data-split>Every site that runs on motors, furnaces and pumps.</h1></div><p class="lede" data-in>Steel, glass, plastics, aluminium, food plants, building management and malls. The same clamp-on hardware reads them all, and the dashboard names the machine that needs attention.</p></div></section>
+  <section class="band"><div class="shell">
+    <div class="ihead" data-r><span class="eyebrow">Factories and plants</span><h2 data-split>Heavy industry, from the furnace to the filling line.</h2></div>
+    <div class="igrid" data-ind="factories"></div>
+    <div class="ind isub" data-cells="factories"></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="shell">
+    <div class="ihead" data-r><span class="eyebrow">Buildings and facilities</span><h2 data-split>Building management, malls, towers and the plant behind them.</h2></div>
+    <div class="igrid" data-ind="buildings"></div>
+    <div class="ind isub" data-cells="buildings"></div>
+  </div></section>
+</main>
+
+<!-- ============ ABOUT ============ -->
+<main data-page="about" data-title="About | Kuroshio AI" hidden>
+  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-downtown.webp" alt=""></div><span class="ghost">About</span><div class="shell"><div><span class="eyebrow">About Kuroshio AI</span><h1 data-split>Named after a current you cannot see.</h1></div><p class="lede" data-in>Ajas Khan and Noufal started Kuroshio AI after years of watching UAE sites, factories and towers alike, run on guesswork and a monthly bill.</p></div></section>
+  <section class="band"><div class="shell story">
+    <figure class="quote"><span class="eyebrow">Company story</span>
+      <span class="qm" aria-hidden="true">&ldquo;</span>
+      <blockquote>
+      <p class="lede" data-r>We spent years on factory floors before starting this, and the same thing kept happening. Nobody could say what any single machine cost to run. Maintenance found out about a bearing after it had already gone.</p>
+      <p class="lede" data-r>The systems that fix this properly were built for plants ten times the size, and priced to match. So we built one that goes in during an afternoon, costs a fraction of that, and never touches your control system.</p>
+      <p class="lede" data-r>The engineering happens in Trivandrum, Kerala. Installation and support run out of Ras Al Khaimah. That split is deliberate, and it is a large part of why the hardware costs what it does.</p>
+      </blockquote>
+      <figcaption data-r><img src="/media/team-noufal.webp" alt="Portrait of Noufal"><span><b>Noufal</b>Co-founder and CEO, Kuroshio AI</span></figcaption>
+    </figure>
+    <div class="img"><img src="/media/kuroshio-current.webp" alt="NASA visualisation of the Kuroshio current running past Taiwan and Japan." data-par="14"></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="shell"><span class="eyebrow">Recognition</span><div class="creds" data-creds></div></div></section>
+  <section class="band" style="padding-top:0"><div class="shell"><span class="eyebrow">The team</span><h2 data-split style="margin-bottom:40px">The engineers who will be on your site.</h2><div class="team" data-team></div></div></section>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<main data-page="contact" data-title="Contact | Kuroshio AI" hidden>
+  <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-arab.webp" alt=""></div><span class="ghost">Contact</span><div class="shell"><div><span class="eyebrow">Contact</span><h1 data-split>Tell us what you need.</h1></div><p class="lede" data-in>Machines to meter, certificates to track, or a job stuck in spreadsheets. An engineer reads every message that comes in here, and you will get a straight answer on whether we can help.</p></div></section>
+  <section class="band"><div class="shell contact">
+    <div class="reach" data-r>
+      <div><small>Email</small><b>info@kuroshioai.com</b></div>
+      <div><small>UAE</small><b>+971 509420423</b></div>
+      <div><small>India</small><b>+91 9746779817 · +91 8590920120</b></div>
+      <div><small>UAE office</small><b>RAK Innovation City, RAKEZ, Ras Al Khaimah</b></div>
+      <div><small>India office</small><b>STPI Building, Technopark Phase 1, Kazhakkoottam, Trivandrum</b></div>
+    </div>
+    <form class="form" id="form" data-r>
+      <label>Full name<input name="name" autocomplete="name" required placeholder="Jane Smith"></label>
+      <label>Company<input name="company" autocomplete="organization" required placeholder="Acme Industries LLC"></label>
+      <label>Work email<input name="email" autocomplete="email" type="email" required placeholder="jane@acme.com"></label>
+      <label>Phone<input name="phone" autocomplete="tel" type="tel" placeholder="+971 50 000 0000"></label>
+      <label class="full">Interested in<select name="interest"><option>KSense on the Kuroshio Platform</option><option>KTrack</option><option>Customised product</option><option>Not sure yet</option></select></label>
+      <label class="full">Message<textarea name="message" placeholder="What would you like to measure, track or build?"></textarea></label>
+      <button class="btn p full" type="submit" style="justify-content:center">Send message</button>
+      <p class="note" id="note" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer>
+  <div class="shell">
+    <div><img src="/media/logo-white.png" alt="Kuroshio AI" style="height:17px;width:auto;margin-bottom:18px"><p style="max-width:34ch">Engineered in Trivandrum. Installed across the UAE and GCC.</p></div>
+    <div><b>Products</b><a href="#ksense">KSense</a><a href="#platform">Kuroshio Platform</a><a href="#ktrack">KTrack</a><a href="#custom">Customised products</a><a href="#products">All products</a></div>
+    <div><b>Company</b><a href="#industries">Industries</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div><b>Reach us</b><span style="display:block;padding:4px 0">info@kuroshioai.com</span><span style="display:block;padding:4px 0">+971 509420423</span></div>
+  </div>
+  <div class="ft-art"><canvas aria-hidden="true"></canvas><div class="shell"><div class="end"><span>© 2026 Kuroshio AI</span><span>Kuroshio AI Ltd, RAKEZ · Kuroshio AI Private Limited, Kerala</span></div></div></div>
+</footer>
+
+
+<script src="/media/k.js"></script>
+<script>
+{
+const {gsap,ScrollTrigger,SplitText,Lenis,mount}=window.KUROSHIO;const K=window.KUROSHIO;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const I={zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',gauge:'<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',book:'<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h6"/>',leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/>',clamp:'<circle cx="12" cy="12" r="7"/><path d="M12 5V2M12 22v-3"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',sim:'<path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/>',cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.8A7 7 0 1 0 4 15.3"/><path d="M4 19h13.5"/>',screen:'<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/>',factory:'<path d="M2 20V9l6 4V9l6 4V5h8v15z"/>',flask:'<path d="M9 3h6M10 3v6L4 20h16L14 9V3"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',wrench:'<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L4 12l8-8z"/>',net:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/>',waves:'<path d="M2 8c3-3 6-3 10 0s7 3 10 0M2 16c3-3 6-3 10 0s7 3 10 0"/>',bldg:'<rect x="5" y="2" width="14" height="20" rx="1"/><path d="M9 6h2M13 6h2M9 10h2M13 10h2M9 14h2M13 14h2M10 22v-4h4v4"/>',shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>',cpu2:'<rect x="4" y="4" width="16" height="16" rx="1"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+/* ---------- content ---------- */
+const feats=[['zap','EnergyIQ','Live kW per machine every 40 seconds, idle alerts when a machine draws power with nothing to show, and DEWA tariff mapping that turns readings into cost.'],['gauge','Predictive maintenance','Motor health scoring and bearing fault detection from the current signature, with 7 to 30 days warning before a failure.'],['book','Digital logbook','Maintenance history linked to each machine, technician notes and photos, and one-click PDF for audits and ISO.'],['leaf','Carbon tracking','CO2 per machine per hour from actual energy use, with Scope 2 figures ready for ESG reporting.']];
+const nums=[[40,' s','Between readings'],[30,' days','Failure warning, up to'],[24,' h','Install to live dashboard'],[0,'','PLC or BMS changes']];
+const steps=[['clamp','Install sensors','Clamp-on meters, no PLC, BMS or control-system access.'],['cpu','Read every 40 s','The edge unit captures current, vibration, temperature and energy.'],['sim','Send by SIM','Encrypted over our Etisalat or du SIM. Your network is never used.'],['cloud','Process in the cloud','Our secure cloud builds health scores, anomalies and energy analytics.'],['screen','Open dashboard','Any browser, tablet or phone, within 24 hours.']];
+const life=[['Register equipment','Add equipment and its certificates in KTrack, or bring your Excel register in. Every item gets an ID, type, serial, site, owner, interval and due date.'],['Inspect on a phone','The inspector answers every checklist item, adds up to three photos and signs on screen. The submission is the report.'],['Review and approve','A reviewer approves it, or returns it with a mandatory comment. A failed item blocks issue.'],['Issue the certificate','A numbered certificate with explicit expiry and next inspection date, issued under your name.'],['Verify by QR','Any phone camera shows whether it is valid, expired, revoked or superseded. No login needed.'],['Remind before expiry','WhatsApp and email alerts at 30 days, 7 days, on the day and when overdue. Every send is logged.']];
+const tracks={
+ factories:{cards:[
+  ['Steel and metals','/media/ind-steel.webp','Hot steel billet on the roller table of a rolling mill.','Rolling mill drives, reheat furnaces and big fans draw the most current on site. Bearing wear and phase imbalance show up in that current weeks before a breakdown.',['Mill drives','Reheat furnaces','Cranes and fans'],1],
+  ['Glass manufacturing','/media/glass-manufacturing.webp','Hot end of a flat glass line with the annealing lehr glowing orange.','Furnaces and lehrs run around the clock. A failing element or worn motor turns up in the current long before it turns up in the glass.',['Melting furnaces','Annealing lehrs','Forming machines']],
+  ['Plastics and polymers','/media/plastics-polymers.webp','Row of injection moulding machines on a factory floor.','Cycle time creeps and screws wear while the machine keeps running. The current shows it well before the scrap rate does.',['Injection moulders','Extruders','Cooling towers']],
+  ['Aluminium extrusion','/media/ind-aluminium.webp','Aluminium profiles on the cooling table of an extrusion line.','Billet furnace efficiency, press motor load and cooling-line energy, measured per press and per shift.',['Billet furnaces','Extrusion presses','Cooling tables']],
+  ['Food and beverage','/media/ind-food.webp','Stainless steel tanks and a bottling conveyor in a food plant.','Refrigeration, filling lines and CIP pumps run long hours. We flag compressors working harder than they should and lines left idling.',['Refrigeration','Filling lines','Pumps and CIP']]],
+  cells:[['net','Cement and minerals','Mill and crusher motor health with shift-level energy.'],['cog','Textiles','Spinning and weaving motors, compressors and humidification plant.'],['flask','Pharmaceuticals','HVAC, chillers and process utilities logged for audits.'],['wrench','Rubber, metal and recycling','Shredders, presses and granulators with energy per tonne.']]},
+ buildings:{cards:[
+  ['Building management','/media/ind-bms.webp','Air handling units and ducts in a building plant room.','Facilities teams get the plant room on one screen: every AHU, pump and lift metered at the panel, after-hours running flagged and costed.',['Air handling units','Pumps and lifts','Lighting panels'],1],
+  ['Malls and retail','/media/ind-mall.webp','Multi-level shopping mall atrium with escalators.','Common-area plant and tenant supply measured apart, so service charges are backed by data and cooling left on after closing is caught.',['Common-area HVAC','Escalators','Tenant feeders']],
+  ['District cooling and chillers','/media/chiller-plant.webp','Chiller plant room with water-cooled centrifugal chillers.','The largest line on most building bills. Per-machine metering turns efficiency drift into a number: kW against cooling delivered.',['Chillers','Primary pumps','Cooling tower fans']],
+  ['Towers and hotels','/media/riser-room.webp','Electrical riser room with a row of distribution panels.','One bill for the whole building says nothing about which riser, floor or tenant. Per-panel metering does.',['Risers','Kitchens and laundry','Guest-floor HVAC']]],
+  cells:[['shield','Hospitals and clinics','Critical plant scored continuously, bearing wear flagged weeks ahead.'],['cpu','Warehousing and cold storage','Cold-store compressors against throughput hours.'],['bldg','Campuses and colleges','Department-level energy across blocks and labs.'],['waves','Residential communities','Shared plant, pools and pumps metered per block.']]}
+};
+const creds=[['DPIIT recognised deep tech startup','Government of India'],['Kerala Makers Village','R&D centre, Kochi'],['RAK Innovation City, RAKEZ','UAE entity, Ras Al Khaimah'],['IIT Madras','Technology partnership and research affiliation']];
+const team=[['Noufal','Co-founder and CEO',1,'/media/team-noufal.webp'],['Ajas Khan','Co-founder and CTO',1,'/media/team-ajas.webp'],['Deepesh E V','Lead frontend developer',0,'/media/team-deepesh.webp'],['Nandana Shibu','IoT and cloud engineer',0,'/media/team-nandana.webp'],['Parthiv Roshan','IoT engineer',0,'/media/team-parthiv.webp'],['Farzana','HR and operations',0,'/media/team-farzana.webp']];
+const pilot=`<div class="pilot" data-r><div class="big"><span class="eyebrow" style="color:#d6dff0;margin:0">Pilot the platform</span><h2>Start with one machine.</h2><p>The pilot covers one machine for four weeks. A press, a chiller, whichever one you argue about most. If the numbers do not convince you, we refund 75% of the fee.</p><a class="btn w" href="#contact" style="width:fit-content">Request a pilot ${ARR}</a></div><div class="side"><span style="font-weight:600;color:var(--dim)">Worst case it costs you</span><span class="price">AED 1,500</span><ul><li>Four weeks on one machine</li><li>No PLC or BMS access, no client network</li><li>Live in hours</li><li>You keep the report</li></ul></div></div>`;
+
+$$('[data-feats]').forEach(e=>e.innerHTML=feats.map(f=>`<div class="cell" data-r><div class="ic">${ic(f[0])}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join(''));
+$$('[data-nums]').forEach(e=>e.innerHTML=nums.map(n=>`<div data-r><b data-n="${n[0]}" data-u="${n[1]}">${n[0]}${n[1]}</b><span>${n[2]}</span></div>`).join(''));
+$$('[data-steps5]').forEach(e=>e.innerHTML=steps.map(s=>`<div><div class="node">${ic(s[0])}</div><div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join(''));
+$$('[data-life]').forEach(e=>e.insertAdjacentHTML('beforeend',life.map((l,i)=>`<li><span class="dot">${i+1}</span><div><h3>${l[0]}</h3><p>${l[1]}</p></div></li>`).join('')));
+$$('[data-pilot]').forEach(e=>e.innerHTML=pilot);
+$('[data-creds]').innerHTML=creds.map(c=>`<div data-r><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+$('[data-team]').innerHTML=team.map(t=>`<div class="mem${t[2]?' f':''}" data-r>${t[3]?`<img class="pic" src="${t[3]}" alt="Portrait of ${t[0]}">`:`<span class="mono" aria-hidden="true">${t[0].split(' ').map(w=>w[0]).join('')}</span>`}<b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+{let r='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#26251e"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#26251e"/>`;
+ for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&rnd()>.52)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#26251e"/>`}
+ $$('[data-qr]').forEach(q=>q.innerHTML=r+fin(0,0)+fin(14,0)+fin(0,14));}
+const renderInd=()=>['factories','buildings'].forEach(k=>{const t=tracks[k];
+ $(`[data-ind="${k}"]`).innerHTML=t.cards.map(c=>`<article class="icard${c[5]?' wide':''}" data-r><div class="im"><img src="${c[1]}" alt="${c[2]}" loading="lazy" data-par="8"></div><div class="tx"><h3>${c[0]}</h3><p>${c[3]}</p><div class="chips">${c[4].map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('')+(k==='buildings'?`<a class="icard cta" href="#contact" data-r><div class="tx"><span class="eyebrow" style="color:#9fb8e6">Not listed?</span><h3>If it has a motor or a panel, we can read it.</h3><span class="tile-go">Tell us about your site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>`:'');
+ $(`[data-cells="${k}"]`).innerHTML=t.cells.map(c=>`<div class="cell" data-r><div class="ic">${ic(c[0])}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');});
+renderInd();
+
+/* ---------- product loops (ported from the existing site) ---------- */
+const STEPN=['Inspect','Certify','Verify','Track','Remind'];
+$$('[data-loop]').forEach(box=>{
+  const k=box.dataset.loop;
+  if(k==='kp') mount(box,K.kp,1620,1080,6.2);
+  else if(k==='ks') mount(box,K.ks,1620,1080,12);
+  else if(k==='kt'){
+    if(box.hasAttribute('data-steps')){
+      const nav=document.createElement('div');nav.className='steps5';nav.setAttribute('aria-label','KTrack steps');
+      nav.innerHTML=STEPN.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
+      box.after(nav);
+      const set=i=>nav.querySelectorAll('button').forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+      const jump=mount(box,K.kt,1600,1136,13.5,set);
+      nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i)});
+    } else mount(box,K.kt,1600,1136,13.5);
+  }
+});
+
+/* ---------- videos ---------- */
+const P='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',PA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',MU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',UN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+$$('[data-vx]').forEach(s=>{
+  const v=$('video',s),pp=$('.pp',s),mu=$('.mu',s),bar=$('.prog span',s);let user=false;
+  const sync=()=>{pp.innerHTML=v.paused?P:PA;pp.setAttribute('aria-label',v.paused?'Play video':'Pause video');mu.innerHTML=v.muted?MU:UN;mu.setAttribute('aria-label',v.muted?'Unmute video':'Mute video')};
+  pp.onclick=()=>{user=true;v.paused?v.play().catch(()=>{}):v.pause()};
+  mu.onclick=()=>{v.muted=!v.muted;if(v.paused)v.play().catch(()=>{});sync()};
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);
+  v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.width=v.currentTime/v.duration*100+'%'});
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!user&&!RM)v.play().catch(()=>{})}else if(!v.paused){v.pause();user=false}}),{threshold:.3}).observe(s);
+  sync();
+});
+
+/* ---------- hero streamlines over the NASA current ---------- */
+const flow=(()=>{const c=$('#flow'),x=c.getContext('2d');let W,H,pts=[],t=0,mx=-999,my=-999,on=false;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;if(!W)return;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);pts=Array.from({length:Math.round(W*H/3200)},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()}))};
+ const ro=new ResizeObserver(size);ro.observe(c);
+ c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+ const f=(px,py)=>{const b=Math.exp(-((py/H-.42-.14*Math.sin(px*.0018+t*.3))**2)/.025);let vx=.5+2.6*b,vy=-.35*b+.45*Math.sin(px*.004+t*.5+py*.002);const dx=px-mx,dy=py-my,d2=dx*dx+dy*dy;if(d2<26000){const k=(26000-d2)/26000;vx+=dx/80*k;vy+=dy/80*k}return[vx,vy,b]};
+ const frame=()=>{if(!on)return;t+=.008;x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
+  for(const p of pts){const[vx,vy,b]=f(p.x,p.y);x.strokeStyle=`rgba(${170+70*b|0},${200+50*b|0},255,${.12+.6*b*p.a})`;x.lineWidth=b>.5?1.4:.9;x.beginPath();x.moveTo(p.x,p.y);p.x+=vx;p.y+=vy;x.lineTo(p.x,p.y);x.stroke();if(p.x>W+5||p.y<-5||p.y>H+5){p.x=-5;p.y=Math.random()*H}}
+  requestAnimationFrame(frame)};
+ return{start(){if(RM||on)return;on=true;requestAnimationFrame(frame)},stop(){on=false}};})();
+
+/* ---------- smooth scroll ---------- */
+let lenis=null;
+if(!RM){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+const toTop=()=>{if(lenis){lenis.resize();lenis.scrollTo(0,{immediate:true,force:true})}document.documentElement.scrollTop=0;scrollTo(0,0)};
+const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('s',scrollY>30),{passive:true});
+gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+
+/* ---------- Floema-style image stream, used by every page header ---------- */
+const stream=h=>{const VA=document.documentElement.classList.contains('v-a');if(h._tun||document.documentElement.classList.contains('v-b'))return;h._tun=1;const fl=$('.float',h),els=$$('.ft',h);const vp=(h.dataset.stream||'.5,.5').split(',').map(Number);
+    const ars=['4/3','3/4','1/1','4/5','5/4','3/2'];
+    const FAR=4.6,NEAR=.62;let W=0,H=0,vx=vp[0],vy=vp[1],tx=vp[0],ty=vp[1],boost=0,run=false,last=0;
+    const size=()=>{W=fl.clientWidth;H=fl.clientHeight};size();new ResizeObserver(size).observe(fl);
+    const spawn=(t,z)=>{let X,Y;do{X=(Math.random()*2-1)*1.15;Y=(Math.random()*2-1)*1}while(Math.abs(X)<.34&&Math.abs(Y)<.3);t.X=X;t.Y=Y;t.z=z;t.s=.45+Math.random()*.6;t.el.style.setProperty('--ar',ars[Math.random()*ars.length|0])};
+    const ts=els.map((el,i)=>{const t={el};spawn(t,NEAR+(FAR-NEAR)*(i/els.length));return t});
+    const draw=()=>{const cx=W*vx,cy=H*vy,base=Math.min(W,H)*.62;
+      for(const t of ts){const k=1/t.z;const x=cx+t.X*W*.5*k*.66,y=cy+t.Y*H*.5*k*.66,sc=t.s*k*(VA?.42:.6);
+        const far=Math.min(1,Math.pow((FAR-t.z)/(FAR-1.3),1.5)),near=Math.min(1,(t.z-NEAR)/.45);const o=Math.max(0,Math.min(far,near))*.95;
+        t.el.style.transform=`translate3d(${x-120}px,${y-120}px,0) scale(${sc})`;t.el.style.opacity=o.toFixed(3);t.el.style.zIndex=(1000-t.z*100)|0}};
+    const tick=now=>{if(!run)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+      vx+=(tx-vx)*.04;vy+=(ty-vy)*.04;boost*=.92;const sp=(VA?.75:.3)+boost*.7;
+      for(const t of ts){t.z-=sp*dt*(1+ (FAR-t.z)*.05);if(t.z<NEAR)spawn(t,FAR)}
+      draw();requestAnimationFrame(tick)};
+    h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();tx=vp[0]+((e.clientX-r.left)/r.width-.5)*-.18;ty=vp[1]+((e.clientY-r.top)/r.height-.5)*-.18});
+    h.addEventListener('pointerleave',()=>{tx=vp[0];ty=vp[1]});
+    let lastY=scrollY;const onScroll=()=>{boost=Math.min(4,boost+Math.abs(scrollY-lastY)*.012);lastY=scrollY};addEventListener('scroll',onScroll,{passive:true});
+    const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!run){run=true;last=0;requestAnimationFrame(tick)}else if(!e.isIntersecting)run=false});io.observe(h);
+    boost=6;draw();};
+
+/* ---------- per-page motion ---------- */
+function setup(page){
+  const q=s=>$$(s,page);
+  if(RM){q('.stp>div,[data-life] li').forEach(e=>e.classList.add('on'));q('[data-anat] li,[data-anat] .pin').forEach(e=>e.classList.add('on'));q('.rail i,.fill').forEach(e=>e.style.transform='none');q('.say .w').forEach(w=>w.style.opacity=1);return}
+  // headline split: words rise out of a mask
+  q('h1[data-split]').forEach(h=>{const s=SplitText.create(h,{type:'lines,words',mask:'lines'});gsap.from(s.words,{yPercent:110,duration:1.1,stagger:.05,ease:'expo.out',delay:.15})});
+  q('[data-win]').forEach(w=>gsap.fromTo(w,{clipPath:'inset(42% 42% 42% 42% round 6px)',scale:.92,y:30},{clipPath:'inset(0% 0% 0% 0% round 6px)',scale:1,y:0,duration:1.4,ease:'expo.inOut',delay:.35}));
+  gsap.from(q('[data-in]'),{y:28,opacity:0,duration:.9,stagger:.1,delay:.45,ease:'power3.out'});
+  q('.ghost').forEach(g=>gsap.fromTo(g,{xPercent:6},{xPercent:-10,ease:'none',scrollTrigger:{trigger:g.parentElement,start:'top top',end:'bottom top',scrub:true}}));
+  q('h2[data-split]').forEach(h=>{const s=SplitText.create(h,{type:'lines,words',mask:'lines'});gsap.from(s.words,{yPercent:110,duration:.9,stagger:.03,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}})});
+  const rs=q('[data-r]');gsap.set(rs,{y:56,opacity:0});
+  ScrollTrigger.batch(rs,{start:'top 90%',onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:1,stagger:.08,ease:'power3.out',overwrite:true})});
+  q('[data-par]').forEach(el=>{const a=+el.dataset.par;gsap.fromTo(el,{yPercent:-a/2},{yPercent:a/2,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}})});
+  // statement: words light up as you scroll
+  q('[data-words]').forEach(p=>{if(!p.dataset.done){p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');p.dataset.done=1}
+    gsap.to($$('.w',p),{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:p,start:'top 75%',end:'bottom 40%',scrub:true}})});
+  // pinned horizontal product track (desktop)
+  const mm=gsap.matchMedia();
+  q('#track').forEach(tr=>mm.add('(min-width:901px)',()=>{const sec=$('#hs');const dist=()=>tr.scrollWidth-innerWidth;const bars=$$('.hs-prog i',sec);
+    gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,onUpdate:s=>bars.forEach((b,i)=>b.classList.toggle('on',s.progress>=i/bars.length-.01))}})}));
+  // film opens from a framed card to full bleed, pinned
+  q('[data-vx]').forEach(s=>mm.add('(min-width:761px)',()=>{const tl=gsap.timeline({scrollTrigger:{trigger:s,start:'top top',end:'+=90%',pin:true,scrub:.5,invalidateOnRefresh:true}});
+    const ins=()=>{const sh=document.querySelector('.shell'),cs=getComputedStyle(sh),cw=sh.clientWidth-parseFloat(cs.paddingLeft)*2,x=(innerWidth-cw)/2,h=Math.min(cw*9/16,innerHeight*.82),y=(innerHeight-h)/2;s.style.setProperty('--vy',y+'px');return `inset(${y}px ${x}px ${y}px ${x}px)`};
+    tl.fromTo($('.film',s),{clipPath:ins},{clipPath:'inset(0px 0px 0px 0px)',ease:'none',immediateRender:false},0).fromTo($('video',s),{scale:1.15},{scale:1,ease:'none'},0)}));
+  q('[data-device]').forEach(d=>gsap.fromTo(d.parentElement,{rotate:-4,scale:.94},{rotate:3,scale:1.03,ease:'none',scrollTrigger:{trigger:d.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  q('[data-devs] img').forEach(im=>gsap.fromTo(im,{rotateX:innerWidth<761?8:22,y:innerWidth<761?20:80,scale:.92,opacity:.4},{rotateX:0,y:0,scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top 95%',end:'top 30%',scrub:true}}));
+  q('[data-nums] b').forEach(b=>{const n=+b.dataset.n,u=b.dataset.u,o={v:0};ScrollTrigger.create({trigger:b,start:'top 88%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.6,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v)+u})})});
+  q('[data-pipe]').forEach(pp=>{const st=$$('.stp>div',pp);ScrollTrigger.create({trigger:pp,start:'top 70%',end:'bottom 45%',scrub:true,onUpdate:s=>{$('.rail i',pp).style.transform=`scaleX(${s.progress})`;st.forEach((e,i)=>e.classList.toggle('on',s.progress>=i/(st.length-1)-.02))}})});
+  q('[data-life]').forEach(ol=>{const li=$$('li',ol);ScrollTrigger.create({trigger:ol,start:'top 60%',end:'bottom 60%',scrub:true,onUpdate:s=>{$('.fill',ol).style.transform=`scaleY(${s.progress})`;li.forEach((e,i)=>e.classList.toggle('on',s.progress>=i/li.length))}})});
+  q('[data-deck]').forEach(dk=>{const cards=$$('.dc',dk);let order=cards.slice();
+    const lay=(d)=>order.forEach((c,i)=>gsap.to(c,{x:-i*22,y:-i*22,scale:1-i*.05,opacity:i>3?0:1-i*.18,zIndex:10-i,duration:d,ease:'power3.out'}));
+    lay(0);const step=()=>{const f=order[0];gsap.to(f,{x:80,y:30,rotate:4,opacity:0,duration:.55,ease:'power2.in',onComplete:()=>{order.push(order.shift());gsap.set(f,{rotate:0});lay(.8)}});gsap.delayedCall(3.4,step)};
+    gsap.from(dk,{y:60,opacity:0,duration:1.2,delay:.5,ease:'expo.out'});gsap.delayedCall(3,step)});
+  q('[data-anat]').forEach(a=>{const li=$$('li',a),pins=$$('.pin',a);const set=i=>{li.forEach((e,k)=>e.classList.toggle('on',k===i));pins.forEach((e,k)=>e.classList.toggle('on',k===i))};set(0);
+    li.forEach((e,i)=>ScrollTrigger.create({trigger:e,start:'top 55%',end:'bottom 55%',onToggle:s=>s.isActive&&set(i)}));
+    gsap.fromTo($('.anat-im img',a),{scale:.9,opacity:.5},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:a,start:'top 90%',end:'top 40%',scrub:true}})});
+  q('[data-stream]').forEach(h=>stream(h));
+  // v2 hero: scroll-out of the hero content
+  q('[data-h2o]').forEach(h=>{const fl=$('.float',h),c=$('.h2o-c',h);
+    gsap.to(c,{y:-120,opacity:0,ease:'none',scrollTrigger:{trigger:h,start:'top top',end:'70% top',scrub:true}});
+    gsap.to(fl,{scale:1.25,opacity:0,ease:'none',scrollTrigger:{trigger:h,start:'top top',end:'bottom top',scrub:true}});
+    gsap.fromTo($('.h2o-bg',h),{scale:1.12},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:h,start:'top top',end:'bottom top',scrub:true}});
+    gsap.from($('.h2o-bg',h),{scale:1.3,duration:2.4,ease:'expo.out'});});
+  // v2 chapters: image opens from a clip as it enters
+  q('[data-col]').forEach(cl=>{const im=$('.col-im',cl),tx=$$('.col-tx>*',cl);
+    gsap.fromTo(im,{clipPath:'inset(14% 10% 14% 10%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:cl,start:'top 95%',end:'top 35%',scrub:true}});
+    gsap.from(tx,{y:40,opacity:0,stagger:.07,duration:.9,ease:'power3.out',scrollTrigger:{trigger:cl,start:'top 70%'}})});
+  // v2 bento loops
+  q('[data-kw]').forEach(k=>{const rows=$$('div:not(.alert)',k);const tick=()=>{rows.forEach(r=>{const i=$('i',r),b=$('b',r);const base=parseFloat(b.dataset.base||(b.dataset.base=parseFloat(b.textContent)));const v=base*(0.85+Math.random()*.3);i.style.setProperty('--v',Math.min(.95,v/220));b.textContent=v.toFixed(1)+' kW'});gsap.delayedCall(1.6,tick)};ScrollTrigger.create({trigger:k,start:'top 90%',once:true,onEnter:tick})});
+  q('[data-steps2]').forEach(ol=>{const li=$$('li',ol);let n=0;const set=()=>{li.forEach((e,i)=>{e.classList.toggle('ok',i<n);e.classList.toggle('run',i===n);e.classList.toggle('wait',i>n)});n=n>li.length?0:n+1;gsap.delayedCall(n===0?.4:1.2,set)};ScrollTrigger.create({trigger:ol,start:'top 90%',once:true,onEnter:()=>{n=0;set()}})});
+  q('[data-ask]').forEach(k=>{const t=$('.typed',k),r=$('.r',k),full=t.textContent;const run=()=>{t.textContent='';r.classList.add('hide');const o={n:0};gsap.to(o,{n:full.length,duration:2.4,ease:'none',onUpdate:()=>t.textContent=full.slice(0,Math.round(o.n)),onComplete:()=>{gsap.delayedCall(.6,()=>r.classList.remove('hide'));gsap.delayedCall(4.2,run)}})};ScrollTrigger.create({trigger:k,start:'top 90%',once:true,onEnter:run})});
+  q('.ph-bg img').forEach(im=>gsap.fromTo(im,{yPercent:-4,scale:1.08},{yPercent:8,scale:1,ease:'none',scrollTrigger:{trigger:im.closest('.ph'),start:'top top',end:'bottom top',scrub:true}}));
+  q('.hero .photo').forEach(ph=>gsap.to(ph,{yPercent:10,scale:1.08,ease:'none',scrollTrigger:{trigger:ph.parentElement,start:'top top',end:'bottom top',scrub:true}}));
+  return mm;
+}
+
+$$('.fq').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.fq').forEach(o=>o!==d&&(o.open=false))}));
+/* ---------- hash router with curtain transition ---------- */
+const pages=$$('main[data-page]');let cur=null,ctx=null,busy=false;
+const ALIAS={platform:'ksense'};
+const navTo=raw=>{
+  const name=String(raw||'').replace(/^\/+/,'').split('/')[0]||'home';const id=ALIAS[name]||(pages.some(p=>p.dataset.page===name)?name:'home');const anchor=ALIAS[name]?name:null;
+  const swap=()=>{
+    if(ctx){ctx.revert();ctx=null}
+    pages.forEach(p=>p.hidden=p.dataset.page!==id);cur=id;document.body.classList.toggle('on-home',id==='home');
+    const pg=pages.find(p=>p.dataset.page===id);document.title=pg.dataset.title;
+    $$('#nav>a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+id));
+    id==='home'?flow.start():flow.stop();
+    toTop();
+    ctx=gsap.context(()=>setup(pg),pg);
+    ScrollTrigger.refresh();toTop();
+    if(anchor){const t=$('#'+anchor);setTimeout(()=>lenis?lenis.scrollTo(t,{offset:-72,duration:1.4}):t.scrollIntoView(),120)}
+  };
+  if(id===cur&&!anchor){lenis?lenis.scrollTo(0,{duration:1}):scrollTo(0,0);return}
+  if(cur===null||RM){swap();return}
+  if(busy)return;busy=true;
+  gsap.timeline({onComplete:()=>busy=false})
+   .set('#cur',{transformOrigin:'50% 100%'}).to('#cur',{scaleY:1,duration:.5,ease:'power4.inOut'})
+   .to('#cur img',{opacity:1,duration:.2},'-=.15').add(swap).to('#cur img',{opacity:0,duration:.15},'+=.1')
+   .set('#cur',{transformOrigin:'50% 0%'}).to('#cur',{scaleY:0,duration:.6,ease:'power4.inOut'});
+};
+addEventListener('hashchange',()=>navTo(location.hash.slice(1)));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;$('#nav').classList.remove('o');dd.classList.remove('o');if(a.getAttribute('href')===location.hash){e.preventDefault();navTo(location.hash.slice(1))}});
+
+/* ---------- menus, tabs, form ---------- */
+const dd=$('#dd'),ddb=$('#ddb');
+ddb.addEventListener('click',e=>{e.stopPropagation();ddb.setAttribute('aria-expanded',dd.classList.toggle('o'))});
+document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('o');ddb.setAttribute('aria-expanded',false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dd.classList.remove('o')});
+$('#burger').addEventListener('click',e=>e.currentTarget.setAttribute('aria-expanded',$('#nav').classList.toggle('o')));
+
+
+navTo(location.hash.slice(1));
+}
+
+/* ---------- footer: halftone plant photo ---------- */
+(()=>{const box=document.querySelector('.ft-art');if(!box)return;const c=box.querySelector('canvas'),x=c.getContext('2d'),im=new Image();
+ const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W||!H||!im.naturalWidth)return;const d=Math.min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const st=W<700?6:9,cols=Math.ceil(W/st),rows=Math.ceil(H/st),s=Math.max(cols/im.naturalWidth,rows/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;
+  const o=document.createElement('canvas');o.width=cols;o.height=rows;const ox=o.getContext('2d',{willReadFrequently:true});ox.drawImage(im,(cols-iw)/2,(rows-ih)*.3,iw,ih);const p=ox.getImageData(0,0,cols,rows).data;
+  x.clearRect(0,0,W,H);
+  /* colour photo underneath, dark and blue-tinted */
+  x.save();x.globalAlpha=.32;x.filter='saturate(.6) brightness(.55)';const S=Math.max(W/im.naturalWidth,H/im.naturalHeight);x.drawImage(im,(W-im.naturalWidth*S)/2,(H-im.naturalHeight*S)*.3,im.naturalWidth*S,im.naturalHeight*S);x.restore();
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=(j*cols+i)*4,R=p[k],G=p[k+1],B=p[k+2];let l=(.3*R+.59*G+.11*B)/255;l=Math.min(1,Math.max(0,(l-.22)/.6));const r=st*.6*Math.pow(l,.9);if(r<.5)continue;
+   x.fillStyle=`rgb(${R*.45+120|0},${G*.45+135|0},${B*.4+150|0})`;x.beginPath();x.arc(i*st+st/2,j*st+st/2,r,0,6.2832);x.fill()}};
+ im.onload=draw;im.src='/media/footer-team2.webp';new ResizeObserver(draw).observe(box)})();
+</script>
+<script type="module" src="/src/contact.js"></script>
+</body>
 </html>
