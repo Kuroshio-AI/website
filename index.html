@@ -10,12 +10,17 @@
 <meta property="og:site_name" content="Kuroshio AI">
 <meta property="og:title" content="Kuroshio AI | Solutions built around your operation">
 <meta property="og:description" content="We design the hardware, build the software and stay on to run it. KSense, KTrack and custom builds for industry in the UAE and GCC.">
-<meta property="og:image" content="https://www.kuroshioai.com/media/dxb-sea.webp">
+<meta property="og:image" content="https://www.kuroshioai.com/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kuroshioai.com/">
+<link rel="canonical" href="https://www.kuroshioai.com/">
 <meta name="twitter:card" content="summary_large_image">
 <script>
 // Old site links (/ksense, /#/ktrack, /#/industries/buildings) -> new hash routes (#ksense).
 (function(){var p=location.pathname.replace(/^\/+|\/+$/g,''),h=location.hash.replace(/^#\/?/,'').split('/')[0];
-var r=h||p.split('/')[0];if(p||location.hash.indexOf('#/')===0){history.replaceState(null,'','/'+(r?'#'+r:''));}})();
+var known=['home','ksense','platform','ktrack','products','custom','industries','about','contact'];
+var r=h||p.split('/')[0];if(known.indexOf(r)<0)r='';if(p||location.hash.indexOf('#/')===0){history.replaceState(null,'','/'+(r?'#'+r:''));}})();
 </script>
 <link rel="icon" type="image/png" href="/media/favicon-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,7 +207,7 @@ img{display:block;max-width:100%}
 .ddth img{width:88%;height:auto}
 .ddth.dk{background:var(--dark)}
 .ddi:hover .ddth img{transform:scale(1.08)}.ddth img{transition:transform .3s}
-.ddm{width:420px}
+@media(min-width:961px){.ddm{width:420px}}
 .tile-img.lt{background:#f1f0ec;align-items:center;justify-content:center}
 .tile-img.lt img{width:94%;height:auto;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .tile:hover .tile-img.lt img{transform:scale(1.05)}
@@ -815,13 +820,14 @@ footer .end{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
   <section class="ph navy dxb"><div class="ph-bg" aria-hidden="true"><img src="/media/dxb-arab.webp" alt=""></div><span class="ghost">Contact</span><div class="shell"><div><span class="eyebrow">Contact</span><h1 data-split>Tell us what you need.</h1></div><p class="lede" data-in>Machines to meter, certificates to track, or a job stuck in spreadsheets. An engineer reads every message that comes in here, and you will get a straight answer on whether we can help.</p></div></section>
   <section class="band"><div class="shell contact">
     <div class="reach" data-r>
-      <div><small>Email</small><b>info@kuroshioai.com</b></div>
-      <div><small>UAE</small><b>+971 509420423</b></div>
-      <div><small>India</small><b>+91 9746779817 · +91 8590920120</b></div>
+      <div><small>Email</small><b><a href="mailto:info@kuroshioai.com" style="color:inherit;text-decoration:none">info@kuroshioai.com</a></b></div>
+      <div><small>UAE</small><b><a href="tel:+971509420423" style="color:inherit;text-decoration:none">+971 509420423</a></b></div>
+      <div><small>India</small><b><a href="tel:+919746779817" style="color:inherit;text-decoration:none">+91 9746779817</a> · <a href="tel:+918590920120" style="color:inherit;text-decoration:none">+91 8590920120</a></b></div>
       <div><small>UAE office</small><b>RAK Innovation City, RAKEZ, Ras Al Khaimah</b></div>
       <div><small>India office</small><b>STPI Building, Technopark Phase 1, Kazhakkoottam, Trivandrum</b></div>
     </div>
     <form class="form" id="form" data-r>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label>Full name<input name="name" autocomplete="name" required placeholder="Jane Smith"></label>
       <label>Company<input name="company" autocomplete="organization" required placeholder="Acme Industries LLC"></label>
       <label>Work email<input name="email" autocomplete="email" type="email" required placeholder="jane@acme.com"></label>
@@ -839,7 +845,7 @@ footer .end{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
     <div><img src="/media/logo-white.png" alt="Kuroshio AI" style="height:17px;width:auto;margin-bottom:18px"><p style="max-width:34ch">Engineered in Trivandrum. Installed across the UAE and GCC.</p></div>
     <div><b>Products</b><a href="#ksense">KSense</a><a href="#platform">Kuroshio Platform</a><a href="#ktrack">KTrack</a><a href="#custom">Customised products</a><a href="#products">All products</a></div>
     <div><b>Company</b><a href="#industries">Industries</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-    <div><b>Reach us</b><span style="display:block;padding:4px 0">info@kuroshioai.com</span><span style="display:block;padding:4px 0">+971 509420423</span></div>
+    <div><b>Reach us</b><a href="mailto:info@kuroshioai.com">info@kuroshioai.com</a><a href="tel:+971509420423">+971 509420423</a></div>
   </div>
   <div class="ft-art"><canvas aria-hidden="true"></canvas><div class="shell"><div class="end"><span>© 2026 Kuroshio AI</span><span>Kuroshio AI Ltd, RAKEZ · Kuroshio AI Private Limited, Kerala</span></div></div></div>
 </footer>
@@ -1022,7 +1028,7 @@ function setup(page){
 
 $$('.fq').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.fq').forEach(o=>o!==d&&(o.open=false))}));
 /* ---------- hash router with curtain transition ---------- */
-const pages=$$('main[data-page]');let cur=null,ctx=null,busy=false;
+const pages=$$('main[data-page]');let cur=null,ctx=null,busy=false,pendingNav=null;
 const ALIAS={platform:'ksense'};
 const navTo=raw=>{
   const name=String(raw||'').replace(/^\/+/,'').split('/')[0]||'home';const id=ALIAS[name]||(pages.some(p=>p.dataset.page===name)?name:'home');const anchor=ALIAS[name]?name:null;
@@ -1039,14 +1045,14 @@ const navTo=raw=>{
   };
   if(id===cur&&!anchor){lenis?lenis.scrollTo(0,{duration:1}):scrollTo(0,0);return}
   if(cur===null||RM){swap();return}
-  if(busy)return;busy=true;
-  gsap.timeline({onComplete:()=>busy=false})
+  if(busy){pendingNav=raw;return}busy=true;
+  gsap.timeline({onComplete:()=>{busy=false;if(pendingNav!==null){const p=pendingNav;pendingNav=null;navTo(p)}}})
    .set('#cur',{transformOrigin:'50% 100%'}).to('#cur',{scaleY:1,duration:.5,ease:'power4.inOut'})
    .to('#cur img',{opacity:1,duration:.2},'-=.15').add(swap).to('#cur img',{opacity:0,duration:.15},'+=.1')
    .set('#cur',{transformOrigin:'50% 0%'}).to('#cur',{scaleY:0,duration:.6,ease:'power4.inOut'});
 };
 addEventListener('hashchange',()=>navTo(location.hash.slice(1)));
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;$('#nav').classList.remove('o');dd.classList.remove('o');if(a.getAttribute('href')===location.hash){e.preventDefault();navTo(location.hash.slice(1))}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;$('#nav').classList.remove('o');dd.classList.remove('o');$('#burger').setAttribute('aria-expanded',false);ddb.setAttribute('aria-expanded',false);if(a.getAttribute('href')===location.hash){e.preventDefault();navTo(location.hash.slice(1))}});
 
 /* ---------- menus, tabs, form ---------- */
 const dd=$('#dd'),ddb=$('#ddb');
