@@ -24,7 +24,7 @@ export default async function handler(req, res) {
   if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY || !EMAILJS_PRIVATE_KEY) {
     const missing = ["EMAILJS_SERVICE_ID", "EMAILJS_TEMPLATE_ID", "EMAILJS_PUBLIC_KEY", "EMAILJS_PRIVATE_KEY"].filter((k) => !process.env[k]);
     console.error("contact: EmailJS environment variables are missing", missing);
-    return res.status(500).json({ ok: false, reason: `missing ${missing.join(", ")}` });
+    return res.status(500).json({ ok: false });
   }
 
   const body = typeof req.body === "string" ? safeParse(req.body) : req.body ?? {};
@@ -32,13 +32,12 @@ export default async function handler(req, res) {
   // Honeypot: real visitors never see or fill this field.
   if (clean(body.kx_hp, 200)) {
     console.warn("contact: honeypot filled, dropped");
-    // TEMP diagnostic flag: remove once the form works on the preview.
-    return res.status(200).json({ ok: true, filtered: true });
+    return res.status(200).json({ ok: true });
   }
 
   const f = Object.fromEntries(Object.entries(LIMITS).map(([k, max]) => [k, clean(body[k], max)]));
   if (!f.name || !f.company || !EMAIL_RE.test(f.email)) {
-    return res.status(400).json({ ok: false, reason: "invalid fields" });
+    return res.status(400).json({ ok: false });
   }
 
   const message = f.interest ? `Interested in: ${f.interest}\n\n${f.message}` : f.message;
@@ -77,8 +76,7 @@ export default async function handler(req, res) {
   if (!response.ok) {
     const detail = (await response.text()).slice(0, 200);
     console.error("contact: EmailJS returned", response.status, detail);
-    // TEMP diagnostic: remove once the form works on the preview.
-    return res.status(502).json({ ok: false, reason: `EmailJS ${response.status}: ${detail}` });
+    return res.status(502).json({ ok: false });
   }
   return res.status(200).json({ ok: true });
 }
