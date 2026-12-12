@@ -21,11 +21,15 @@ form?.addEventListener("submit", async (event) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    if (!response.ok) throw new Error(String(response.status));
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.reason || String(response.status));
+    }
     form.reset();
     note.textContent = SUCCESS;
-  } catch {
-    note.textContent = FAILURE;
+  } catch (error) {
+    // TEMP diagnostic: remove the reason once the form works on the preview.
+    note.textContent = `${FAILURE} (${error.message})`;
   } finally {
     button.disabled = false;
   }
