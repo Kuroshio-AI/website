@@ -9,6 +9,19 @@
 const RECIPIENTS = "info@kuroshioai.com, noufal@kuroshioai.com";
 const LIMITS = { name: 120, company: 160, email: 200, phone: 40, interest: 80, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Only our own pages may post here. Browsers always send Origin on a POST, so a
+// missing or foreign Origin means a script or another site, not a visitor.
+const ALLOWED_ORIGINS = new Set([
+  "https://kuroshioai.com",
+  "https://www.kuroshioai.com",
+  "https://kuroshioai.ae",
+  "https://www.kuroshioai.ae",
+]);
+const PREVIEW_ORIGIN = /^https:\/\/website-[a-z0-9-]+-ajas-khan-s-projects\.vercel\.app$/;
+
+function allowedOrigin(origin) {
+  return typeof origin === "string" && (ALLOWED_ORIGINS.has(origin) || PREVIEW_ORIGIN.test(origin));
+}
 
 function clean(value, max) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -18,6 +31,10 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ ok: false });
+  }
+
+  if (!allowedOrigin(req.headers?.origin)) {
+    return res.status(403).json({ ok: false });
   }
 
   const { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_PRIVATE_KEY } = process.env;
