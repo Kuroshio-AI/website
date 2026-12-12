@@ -827,13 +827,13 @@ footer .end{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-t
       <div><small>India office</small><b>STPI Building, Technopark Phase 1, Kazhakkoottam, Trivandrum</b></div>
     </div>
     <form class="form" id="form" data-r>
-      <input type="text" name="kx_hp" id="kx_hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label>Full name<input name="name" autocomplete="name" required placeholder="Jane Smith"></label>
       <label>Company<input name="company" autocomplete="organization" required placeholder="Acme Industries LLC"></label>
       <label>Work email<input name="email" autocomplete="email" type="email" required placeholder="jane@acme.com"></label>
       <label>Phone<input name="phone" autocomplete="tel" type="tel" placeholder="+971 50 000 0000"></label>
       <label class="full">Interested in<select name="interest"><option>KSense on the Kuroshio Platform</option><option>KTrack</option><option>Customised product</option><option>Not sure yet</option></select></label>
       <label class="full">Message<textarea name="message" placeholder="What would you like to measure, track or build?"></textarea></label>
+      <div hidden aria-hidden="true"><input type="text" name="kx_hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></div>
       <button class="btn p full" type="submit" style="justify-content:center">Send message</button>
       <p class="note" id="note" role="status"></p>
     </form>
