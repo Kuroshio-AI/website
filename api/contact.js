@@ -30,8 +30,10 @@ export default async function handler(req, res) {
   const body = typeof req.body === "string" ? safeParse(req.body) : req.body ?? {};
 
   // Honeypot: real visitors never see or fill this field.
-  if (clean(body.website, 200)) {
-    return res.status(200).json({ ok: true });
+  if (clean(body.kx_hp, 200)) {
+    console.warn("contact: honeypot filled, dropped");
+    // TEMP diagnostic flag: remove once the form works on the preview.
+    return res.status(200).json({ ok: true, filtered: true });
   }
 
   const f = Object.fromEntries(Object.entries(LIMITS).map(([k, max]) => [k, clean(body[k], max)]));

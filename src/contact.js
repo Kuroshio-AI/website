@@ -25,8 +25,10 @@ form?.addEventListener("submit", async (event) => {
       const data = await response.json().catch(() => ({}));
       throw new Error(data.reason || String(response.status));
     }
+    const data = await response.json().catch(() => ({}));
     form.reset();
-    note.textContent = SUCCESS;
+    // TEMP diagnostic: remove the marker once the form works on the preview.
+    note.textContent = data.filtered ? `${SUCCESS} (filtered)` : `${SUCCESS} (sent)`;
   } catch (error) {
     // TEMP diagnostic: remove the reason once the form works on the preview.
     note.textContent = `${FAILURE} (${error.message})`;
